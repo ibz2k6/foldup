@@ -4693,32 +4693,51 @@ function cdeck(i){const c=CATS[i];if(c.d)return c.d;if(c.src)return c.d=build(c.
 const along=(c,a,z,g)=>c.lin?(g-a)/(z-a):Math.log(g/a)/Math.log(z/a);
 const FAM=setOf(`london,paris,tokyo,new york,los angeles,chicago,beijing,shanghai,mumbai,delhi,cairo,lagos,moscow,istanbul,rome,madrid,barcelona,berlin,amsterdam,dublin,edinburgh,glasgow,manchester,birmingham,liverpool,leeds,bristol,cardiff,belfast,sydney,melbourne,toronto,vancouver,montreal,mexico city,sao paulo,rio de janeiro,buenos aires,lima,bogota,dubai,singapore,hong kong,bangkok,seoul,jakarta,manila,karachi,dhaka,nairobi,johannesburg,cape town,athens,lisbon,vienna,prague,budapest,warsaw,stockholm,oslo,copenhagen,helsinki,brussels,zurich,geneva,munich,milan,naples,venice,florence,boston,miami,houston,dallas,san francisco,seattle,las vegas,washington,philadelphia,atlanta,detroit,new orleans,nashville,denver,phoenix,orlando,riyadh,tehran,baghdad,kabul,osaka,kyoto,auckland,havana,reykjavik,monaco,uk,usa,china,india,japan,russia,brazil,canada,australia,france,germany,italy,spain,portugal,ireland,mexico,egypt,nigeria,south africa,kenya,argentina,chile,peru,colombia,cuba,jamaica,iceland,norway,sweden,finland,denmark,netherlands,belgium,switzerland,austria,poland,greece,turkey,ukraine,saudi arabia,iran,iraq,israel,pakistan,bangladesh,indonesia,thailand,vietnam,philippines,south korea,north korea,new zealand,morocco,ethiopia,ghana,malta,cyprus,luxembourg,vatican city,scotland,wales,england,afghanistan,nepal,mongolia,kazakhstan,algeria,libya,sudan,congo,madagascar,venezuela,bolivia,ecuador,uruguay,paraguay,qatar,singapore,sri lanka,malaysia,somalia,zimbabwe,uganda,tanzania,angola`);
 const FAMA=setOf(`ant,bee,fly,spider,snail,worm,butterfly,mouse,rat,hamster,squirrel,rabbit,hedgehog,frog,goldfish,sparrow,robin,pigeon,owl,parrot,eagle,duck,chicken,goose,swan,penguin,cat,dog,fox,badger,monkey,koala,sloth,beaver,otter,raccoon,kangaroo,wolf,sheep,goat,pig,deer,cheetah,leopard,lion,tiger,jaguar,panda,gorilla,chimpanzee,bear,polar bear,zebra,donkey,horse,cow,camel,moose,giraffe,hippo,rhino,elephant,crocodile,alligator,shark,great white shark,dolphin,seal,turtle,tortoise,snake,python,orca,blue whale,whale,ostrich,greyhound,human,lizard,octopus,salmon,tuna,swordfish,falcon,peregrine falcon,hummingbird,bat,crab,lobster,jellyfish,walrus,bicycle,bike,car,bus,train,tractor,taxi,motorbike,scooter,lorry,truck,van,ambulance,tank,boat,ferry,cruise ship,speedboat,jet ski,helicopter,plane,jumbo jet,concorde,rocket,space shuttle,bullet train,formula 1 car,race car,tesla,bugatti,ferrari,golf cart,skateboard,rollercoaster,hot air balloon,submarine,tram,horse and cart,fighter jet`);
+// well-known names to use as limits in the broad categories (added to each measure's own pairs) and for rivers
+const KNOWN={
+5:`grape,strawberry,cherry,carrot,tomato,mushroom,olive,lemon,cucumber,apple,banana,orange,peach,pear,egg,cookie,pancake,crumpet,can of coke,cheese,popcorn,kiwi,plum,watermelon,oreo,jaffa cake,honey,butter,fried egg,hash brown,crisps,milk,wine,sushi,croissant,bagel,donut,hot dog,burger,big mac,pizza,burrito,milkshake,lasagne,fish and chips,steak,muffin,kebab,avocado,mars bar,snickers,ice cream,cheesecake,sandwich,beer,porridge,omelette,brownie,chicken nugget,waffle,whopper,curry,doughnut`,
+6:`feather,grape,paperclip,penny,pencil,egg,apple,banana,phone,mouse,tennis ball,golf ball,football,book,laptop,brick,cat,dog,chair,bicycle,television,human,sofa,fridge,washing machine,piano,motorbike,horse,cow,car,elephant,bus,shoe,mug,hammer,watermelon,guitar,suitcase,lion,gorilla,bath,van,orange,potato,spoon,key,basketball,bowling ball,microwave,bed,wardrobe,helicopter,rhino,hamster,rabbit,pineapple,sheep,pig,tiger`,
+7:`banana,egg,pencil,stamp,burger,pizza,book,coffee,milk,newspaper,umbrella,t shirt,jeans,trainers,haircut,football,bicycle,laptop,phone,television,sofa,fridge,washing machine,guitar,piano,car,house,wedding,horse,yacht,helicopter,private jet,sandwich,toothbrush,candle,chair,bed,microwave,playstation,camera,motorbike,caravan,suitcase,tent,watch,headphones,kettle,toaster,desk,lamp,backpack,mug,pillow,hammer,ladder`,
+8:`ant,flea,coin,grape,egg,banana,mouse,pencil,phone,book,shoe,football,cat,laptop,dog,guitar,chair,human,door,bed,bicycle,sofa,horse,car,elephant,giraffe,bus,house,blue whale,tennis court,plane,football pitch,big ben,eiffel tower,mountain,city,spoon,key,apple,umbrella,fridge,piano,lion,shark,van,train,lamp post,double decker bus,swimming pool,statue of liberty,burj khalifa,mount everest,ladybug,toothbrush`,
+9:`blink,sneeze,yawn,kiss,heartbeat,song,shower,minute,hour,day,week,month,year,century,football match,film,pregnancy,human life,mortgage,pyramid,hiccup,handshake,marathon,flight,school day,night,holiday,cold,flu,summer,winter,university degree,dog,cat,mouse,butterfly,mayfly,marriage,world war 2,basketball game,boxing match,tv episode,podcast,lunch break,bath,nap,haircut,weekend,decade,childhood,lightning,traffic light,elevator ride,100m sprint,wedding,olympics,battery,milk,car,house,tattoo`,
+27:`telephone,iphone,titanic,squid game,car,minecraft,coca cola,facebook,mickey mouse,tiktok,piano,television,light bulb,harry potter,chocolate bar,netflix,eiffel tower,big ben,google,youtube,amazon,ikea,lego,barbie,monopoly,scrabble,star wars,jaws,friends,the simpsons,pokemon,mario,tetris,fortnite,batman,superman,spiderman,james bond,the beatles,queen,abba,elvis presley,michael jackson,beyonce,taylor swift,albert einstein,shakespeare,bicycle,camera,radio,microwave,fridge,zip,velcro,penicillin,the internet,statue of liberty,golden gate bridge,burj khalifa,mcdonalds,nike,starbucks,walkman,ipod,playstation,xbox,teddy bear,frisbee,credit card,ballpoint pen,shrek,toy story,frozen,moon landing,world cup,bitcoin,wikipedia,whatsapp,chatgpt,uber,spotify`,
+25:`river thames,river severn,river shannon,seine,tiber,tagus,rhone,rhine,loire,elbe,danube,volga,don,dnieper,ural,vistula,oder,ebro,hudson river,potomac river,delaware river,colorado river,rio grande,mississippi river,missouri river,ohio river,columbia river,yukon river,niagara river,st. lawrence river,mackenzie river,amazon river,orinoco river,nile,blue nile,white nile,congo river,niger river,limpopo river,orange river,ganges,indus river,yangtze river,yellow river,mekong river,euphrates,tigris,jordan river,murray river,darling river`};
 const odd=/ (half|small|short|long|mini|large|two|one|start|walking|student|gas|set|young|second hand)$/;
 const NONE={t:'',ok:()=>true};
-const uniq=d=>{const seen=new Set,L=[];for(const x of[...d.list].sort((p,q)=>p.g-q.g))if(!seen.has(x.a[0])){seen.add(x.a[0]);L.push(x)}return L};
+const uniq=d=>{if(d.u)return d.u;const seen=new Set,L=[];for(const x of[...d.list].sort((p,q)=>p.g-q.g))if(!seen.has(x.a[0])){seen.add(x.a[0]);L.push(x)}return d.u=L};
 // how many answers a range allows under a rule, so no level gets a rule it can't support
 function room(i,a,z,u){const it=uniq(cdeck(i)).filter(x=>x.g>a.g&&x.g<z.g),r=RULES[u]||NONE;
  if(u===1){const b={[letters(a.n).at(-1)]:0};for(const x of it){const w=letters(x.n);if(w&&b[w[0]]!==undefined)b[w.at(-1)]=Math.max(b[w.at(-1)]||0,b[w[0]]+1)}return Math.max(...Object.values(b))}
  if(u===7)return new Set(it.map(x=>letters(x.n)[0])).size;
  return it.filter(x=>r.ok(letters(x.n),'',[])).length}
 const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-// pick a start and a limit with enough room between them: wider for quick draw, tighter for climbing
-function gen(r,i,mode,wantRule){const L=uniq(cdeck(i)),G=L.map(x=>x.g),E=L.filter(x=>(![11,12,13].includes(i)||x.a.some(n=>FAM.has(norm(n))))&&(![0,1,2,10].includes(i)||x.a.some(n=>FAMA.has(norm(n))))&&!x.r&&x.n.length<=18&&x.n.split(' ').length<=3&&!odd.test(x.n)&&/[a-z]/.test(x.n)),n=L.length;
- const after=v=>{let k=0;while(k<G.length&&G[k]<=v)k++;return k},before=v=>{let k=0;while(k<G.length&&G[k]<v)k++;return k};
- const [lo,hi]=(mode==='quick'?[Math.min(90,n*.45),Math.min(220,n*.75)]:[Math.min(40,n*.35),Math.min(140,n*.6)]).map(Math.round);let a,z;
- const c=CATS[i],F=c.m!==undefined&&!c.only?[...new Set(MEAS[c.m].pairs.flat())].map(n=>cdeck(i).it.get(norm(n))).filter(Boolean):null;
- if(F){const ok=[],all=[];for(const p of F)for(const q of F)if(q.g>p.g){const k=before(q.g)-after(p.g);all.push([p,q,Math.abs(k-(lo+hi)/2)]);if(k>=lo&&k<=hi)ok.push([p,q])}
-  [a,z]=ok.length?ok[Math.floor(r()*ok.length)]:all.sort((x,y)=>x[2]-y[2])[0]}
- else for(let t=0;t<80&&!z;t++){a=E[Math.floor(r()*E.length)];const T=lo+Math.floor(r()*(hi-lo)),s=after(a.g);z=E.find(y=>y.g>a.g&&before(y.g)-s>=T)}
- if(!z){a=E[0];z=E.at(-1)}
- let u=-1;if(wantRule&&!CATS[i].hard){const EZ=[6,7,8,12,13,14],o=Math.floor(r()*EZ.length);for(let k=0;k<EZ.length;k++){const v=EZ[(o+k)%EZ.length];if(room(i,a,z,v)>=25){u=v;break}}}
+// every start and limit a category can use: well-known names with enough answers between them, more for quick draw, fewer for climbing
+function ends(i,mode){const c=CATS[i],d=cdeck(i),key='e'+mode;if(c[key])return c[key];
+ const L=uniq(d),G=L.map(x=>x.g),n=L.length,plain=x=>!x.r&&x.n.length<=18&&x.n.split(' ').length<=3&&!odd.test(x.n)&&/[a-z]/.test(x.n);
+ const E=KNOWN[i]?[...new Map([...KNOWN[i].split(','),...(c.m===undefined?[]:MEAS[c.m].pairs.flat())].map(k=>d.it.get(norm(k))).filter(Boolean).map(x=>[x.a[0],x])).values()].sort((p,q)=>p.g-q.g)
+  :L.filter(x=>plain(x)&&(![11,12,13].includes(i)||x.a.some(k=>FAM.has(norm(k))))&&(![0,1,2,10].includes(i)||x.a.some(k=>FAMA.has(norm(k)))));
+ const count=(v,eq)=>{let l=0,h=n;while(l<h){const m=l+h>>1;if(G[m]<v||eq&&G[m]===v)l=m+1;else h=m}return l},from=E.map(x=>count(x.g,1)),to=E.map(x=>count(x.g));
+ const range=m=>(m==='quick'?[Math.min(90,n*.45),Math.min(220,n*.75)]:[Math.min(40,n*.35),Math.min(140,n*.6)]).map(Math.round),[lo,hi]=range(mode),out=[];
+ // categories played both ways share their pairs out, so the same two limits can't turn up in both modes
+ E.forEach((a,p)=>E.forEach((z,q)=>{const k=to[q]-from[p];if(z.g>a.g&&k>=lo&&k<=hi&&(!MIXED.includes(i)||(p+q)%2===(mode==='quick'?1:0)))out.push([a,z])}));
+ return c[key]=out}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+// the k-th pair of limits for a category: strides through all of them before any comes round again
+function gen(r,i,mode,wantRule,k){const P=ends(i,mode),M=P.length;let st=Math.max(1,Math.round(M*.618));while(gcd(st,M)>1)st++;
+ const [a,z]=P[(k*st+i*37)%M];
+ let u=-1;if(wantRule&&!CATS[i].hard){const EZ=[6,7,8,12,13,14],o=Math.floor(r()*EZ.length);for(let j=0;j<EZ.length;j++){const v=EZ[(o+j)%EZ.length];if(room(i,a,z,v)>=25){u=v;break}}}
  return{c:i,mode,u,a:norm(a.n),z:norm(z.n)}}
-// the day's five levels: stuff, animals, places, anything, then a time level with no rule
-const GROUP=[[5,6,7,8,9],[0,1,2],[11,12,13],[5,6,7,8,9,10,27],[14,15,19,21,27]],DEEP=[[5,6,7,8,9,10],[0,1,2,3,4],[11,12,13,23,24,25,26],null,[14,15,16,17,18,19,20,21,22,27]];
+// the day's five levels: stuff, animals, places, stuff again with a letter rule, then a time level. Levels 1 and 4 share the MIXED list
+const MIXED=[5,27,7,9,6,10,8],POOL=[MIXED,[0,1,2,3,4],[11,12,13,23,24,25,26],MIXED,[14,15,16,17,18,19,20,21,22]];
 const SLOT=[['quick',0],['climb',0],['quick',0],['climb',1],['climb',0]];
-function plan(seed,deep){const r=rng(seed),used=[];return SLOT.map(([mode,rule],s)=>{const pool=((deep?DEEP:GROUP)[s]||CATS.map((_,i)=>i)).filter(i=>!used.includes(i)),i=pool[Math.floor(r()*pool.length)];used.push(i);return gen(r,i,mode,rule)})}
+// deal a level's categories like a shuffled pack: all of them come up before any repeats, and never twice running
+const deal=(s,c)=>{const o=[...POOL[s]],r=rng(s*1e5+c);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
+function daily(n){const r=rng(n*7919+13),mix=2*n+Math.floor(n/7);return SLOT.map(([mode,rule],s)=>{const len=POOL[s].length,c=Math.floor(n/len);
+ if(POOL[s]===MIXED)return gen(r,MIXED[(mix+(s?1:0))%len],mode,rule,c);
+ const o=deal(s,c);if(c&&o[0]===deal(s,c-1).at(-1))[o[0],o[1]]=[o[1],o[0]];return gen(r,o[n%len],mode,rule,c)})}
+function practice(){const r=Math.random,used=[];return SLOT.map(([mode,rule],s)=>{const pool=POOL[s].filter(i=>!used.includes(i)),i=pool[Math.floor(r()*pool.length)];used.push(i);return gen(r,i,mode,rule,Math.floor(r()*1e6))})}
 const now=new Date,day=Math.max(1,Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,11,20))/864e5)+1),KEY='v2-'+day,TIMES=[40,50,60,70,80],N=5,LEVEL=()=>Math.round(TIMES[S.li]*(S.hard?.75:S.easy?1.5:1));
-const today=()=>plan(day*7919+13);
+const today=()=>daily(day),LINK='https://ibz2k6.github.io/foldup/';
 const fresh=(kind,lv)=>({v:2,kind,lv,li:0,mode:'idle',res:lv.map(()=>({chain:[],unk:[]})),end:0,hard:diff==='hard',easy:diff==='easy'});
 const valid=s=>s?.v===2&&Array.isArray(s.lv)&&s.lv.length===N&&s.lv.every(L=>CATS[L.c]&&cdeck(L.c).it.get(L.a)&&cdeck(L.c).it.get(L.z)&&RULES[L.u]!==undefined||L.u===-1);
 let S=fresh('day',today()),tm,combo=0;
@@ -4792,13 +4811,15 @@ function pop(lab,t,c){const e=$('pop');e.innerHTML=(lab?`<small>${esc(lab)}</sma
 // ---------- drawing the interface
 const RANK=[[0,'Stomper'],[15,'Heavy stepper'],[30,'Steady climber'],[50,'Tiptoer'],[70,'Feather foot'],[95,'Mountain goat'],[120,'Summit seeker'],[150,'Origami master']],rankI=n=>RANK.findLastIndex(r=>n>=r[0]),rank=n=>RANK[rankI(n)][1];
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+// only first plays of the daily are kept in hist, so practice and replays can't set the best day
+const bestDay=()=>Math.max(0,...Object.values(store.get('hist')||{}));
 const stats=()=>{const v=Object.values(store.get('hist')||{});return v.length?`Days played: ${v.length}. Average: ${Math.round(v.reduce((a,b)=>a+b,0)/v.length)} points.`:''};
 function draw(isNew){const m=S.mode,on=inLevel();if(m!==draw.m){draw.m=m;const id={idle:'idle',brief:'brief',intro:'intro',game:'play',gap:'gap',done:'done'}[m];if(id&&!still())requestAnimationFrame(()=>kick(id,'enter'));if(m==='idle')setTimeout(()=>{if(S.mode==='idle')act('wave')},700)}
  document.body.classList.toggle('playing',on);$('idle').hidden=m!=='idle';$('game').hidden=!on;$('done').hidden=m!=='done';
  $('units').textContent=lb?'US units':'Metric';$('snd').textContent=mute?'Sound off':'Sound on';$('snd').setAttribute('aria-pressed',String(!mute));$('hard').textContent='Level: '+cap(diff);$('hard').setAttribute('aria-label',`Difficulty: ${diff}. Press to change.`);
  if(m==='idle'){const sv=store.get(KEY),dn=S.kind==='day'&&sv?.mode==='done',mid=S.kind==='day'&&valid(sv)&&sv.mode!=='idle'&&!dn;
   $('pair').textContent=S.kind==='free'?'Practice run':`Daily Foldup no. ${day}`;$('start').textContent=dn?"See today's result":mid?'Carry on':'Start';$('skip').hidden=S.kind!=='day';
-  const st=store.get('streak'),b=store.get('toppts');$('best').textContent=[st&&st.day>=day-1?`Daily streak: ${st.n}`:'',b?`Your best day: ${b} points`:''].filter(Boolean).join('. ');$('stats').textContent=[stats(),S.hard?'Hard mode is on: 25% less time and no typo help.':S.easy?'Easy mode is on: 50% more time, no rules, and wrong answers cost no time.':''].filter(Boolean).join(' ')}
+  const st=store.get('streak'),b=bestDay();$('best').textContent=[st&&st.day>=day-1?`Daily streak: ${st.n}`:'',b?`Your best day: ${b} points`:''].filter(Boolean).join('. ');$('stats').textContent=[stats(),S.hard?'Hard mode is on: 25% less time and no typo help.':S.easy?'Easy mode is on: 50% more time, no rules, and wrong answers cost no time.':''].filter(Boolean).join(' ')}
  if(on){const L=LV(),K=C(),q=L.mode==='quick';
   $('dots').innerHTML=S.lv.map((_,i)=>`<i class="${i<S.li?'d':i===S.li?'n':''}"></i>`).join('');{const p=String(total());if($('pts').textContent!==p){$('pts').textContent=p;kick('pts','bump')}}
   $('meas').textContent=`Level ${S.li+1}: ${K.t}`;$('modeline').textContent=m==='brief'?'':q?`Quick draw: anything in between.`:`Climb: beat your last answer.`;
@@ -4848,9 +4869,8 @@ function next(){if(S.mode!=='gap')return;S.li++;brief()}
 $('gonext').onclick=next;
 function finishDay(){clearInterval(tm);S.mode='done';const t=total();
  if(S.kind==='day'){const s=store.get('streak');if(s?.day!==day)store.set('streak',{day,n:s?.day===day-1?s.n+1:1});const H=store.get('hist')||{};if(H[day]===undefined){H[day]=t;store.set('hist',H)}}
- if(S.kind!=='replay'&&t>(store.get('toppts')||0))store.set('toppts',t);
  save();$('copied').textContent='';$('inp').blur();draw();scrollTo(0,0);kick('rank','stamp');face('wow');setTimeout(()=>{act('yay');burst(40,1)},300)}
-function begin(kind){clearInterval(tm);S=fresh(kind,kind==='free'?plan(Math.random()*2**31|0):today());brief()}
+function begin(kind){clearInterval(tm);S=fresh(kind,kind==='free'?practice():today());brief()}
 $('f').onsubmit=e=>{e.preventDefault();const raw=$('inp').value.trim();$('inp').value='';focus();
  if(S.mode==='gap')return next();if(S.mode!=='game'||!raw)return;S.g=0;$('undo').hidden=true;
  const x=find(raw),c=last(),K=C(),q=LV().mode==='quick',as=x?.guess?`Read "${raw}" as ${nm(x)}. `:'',N1=x&&upn(nm(x));
@@ -4873,7 +4893,7 @@ $('hard').onclick=()=>{diff={normal:'easy',easy:'hard',hard:'normal'}[diff];stor
 $('units').onclick=()=>{lb=!lb;store.set('lb',lb);draw();if(inLevel())focus()};
 $('snd').onclick=()=>{mute=!mute;store.set('mute',mute);$('snd').textContent=mute?'Sound off':'Sound on';note(523)};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. Paste it anywhere.'}catch{$('copied').textContent=t}};
-$('share').onclick=()=>copy(`🐐 Foldup ${S.kind==='day'?'#'+day:S.kind==='replay'?'#'+day+' (replay)':'practice'}${S.hard?' (hard)':S.easy?' (easy)':''}: ${plural(total(),'point')}, ${rank(total())} (rank ${rankI(total())+1}/${RANK.length})\n`+S.res.map((r,i)=>`${['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣'][i]} ${r.chain.map(SQ).join('')||'⬜'} +${lvPts(r)}`).join('\n'));
+$('share').onclick=()=>copy(`🐐 Foldup ${S.kind==='day'?'#'+day:S.kind==='replay'?'#'+day+' (replay)':'practice'}${S.hard?' (hard)':S.easy?' (easy)':''}: ${plural(total(),'point')}, ${rank(total())} (rank ${rankI(total())+1}/${RANK.length})\n`+S.res.map((r,i)=>`${['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣'][i]} ${r.chain.map(SQ).join('')||'⬜'} +${lvPts(r)}`).join('\n')+'\n'+LINK);
 $('cu').onclick=()=>copy([...new Set(S.res.flatMap(r=>r.unk))].join('\n'));
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>scene(),120)});
 const boot=d=>{if(valid(d)&&d.kind)S=d;draw();requestAnimationFrame(()=>requestAnimationFrame(()=>$('sky').classList.remove('now')));
