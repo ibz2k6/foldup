@@ -5970,7 +5970,8 @@ addEventListener('appinstalled',()=>{prompter=null;invite();hit('installed')});
 $('install').onclick=async()=>{const e=prompter;if(!e)return;prompter=null;try{await e.prompt()}catch{}invite()};
 // a new challenge link while the page is open, and a tab left open past midnight
 addEventListener('hashchange',()=>{takeDare();if(S.mode==='idle'||S.mode==='done')draw()});
-let leaving;const newDay=()=>new Date().toDateString()!==now.toDateString()&&(leaving||(leaving=true,location.reload()),true);
+// if the page can't reload itself, play carries on with the puzzle that is already open
+let leaving=0;const newDay=()=>new Date().toDateString()!==now.toDateString()&&(leaving?Date.now()-leaving<5e3:(leaving=Date.now(),location.reload(),true));
 const waiting=()=>S.mode==='idle'||S.mode==='done';
 addEventListener('visibilitychange',()=>{if(!document.hidden&&waiting())newDay()});
 setInterval(()=>{if(S.mode==='idle')newDay()},2e4);

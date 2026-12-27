@@ -11,9 +11,9 @@ let bad=0;const ok=(name,pass,more='')=>{if(!pass)bad++;console.log(`${pass?'  o
 const DAY=864e5,START=Date.UTC(2026,11,20,12),noon=d=>START+(d-1)*DAY;
 (async()=>{
 const b=await chromium.launch();
-async function open({at=noon(10),save={},hash='',block=false}={}){
+async function open({at=noon(10),save={},hash='',block=false,stuck=false}={}){
  const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Europe/London'}),p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
- await p.route('**/*',r=>r.request().url().split('#')[0]===URL?r.fulfill({contentType:'text/html',body:page0}):r.abort());
+ await p.route('**/*',r=>r.request().url().split('#')[0]===URL?r.fulfill({contentType:'text/html',body:stuck?page0.replace('location.reload(),true','true'):page0}):r.abort());
  await p.clock.install({time:at});
  await p.addInitScript(([s,block])=>{if(block){const no=()=>{throw new DOMException('blocked','SecurityError')};Object.defineProperty(window,'localStorage',{get:no});return}
   if(!localStorage.getItem('seeded')){localStorage.setItem('seeded','1');for(const k in s)localStorage.setItem('smidge-'+k,typeof s[k]==='string'?s[k]:JSON.stringify(s[k]))}},[{learned:true,...save},block]);
@@ -76,6 +76,7 @@ await Promise.all([
 (async()=>{for(const[t,s,n]of[['one missed day is forgiven',{day:8,n:7},8],['a second miss in the same week is not',{day:8,n:7,f:6},1],['two missed days end it',{day:7,n:7},1]]){const q=await open({save:{streak:s}});await whole(q);const r=await saved(q,'streak');ok('streak: '+t,r.n===n,JSON.stringify(r))}})(),
 (async()=>{const q=await open({save:{diff:'"easy"',hist:{8:60,9:200},modes:{9:'easy'}}});const e=await text(q,'#best');await click(q,'#hard');await click(q,'#hard');const n=await text(q,'#best');ok('best day is kept apart for each mode',e.includes('on easy: 200')&&n.includes('60')&&!n.includes('200'),e+' | '+n)})(),
 (async()=>{const q=await open({at:Date.UTC(2026,11,29,23,58)});ok('before midnight it is day 10',(await text(q,'#pair')).endsWith(' 10'));await Promise.all([q.waitForNavigation(),q.clock.fastForward(200000)]);await q.clock.runFor(600);ok('a tab left open past midnight moves to the new puzzle',(await text(q,'#pair')).endsWith(' 11'),await text(q,'#pair'))})(),
+(async()=>{const q=await open({at:Date.UTC(2026,11,29,23,58),stuck:true});await q.clock.fastForward(200000);await q.clock.runFor(30000);await click(q,'#start');ok('if the page cannot reload after midnight, Start still works',await mode(q)==='brief',await mode(q))})(),
 (async()=>{const q=await open({at:Date.UTC(2026,11,29,23,58)});await click(q,'#start');await level(q);await q.clock.fastForward(180000);await q.clock.runFor(300);while(await mode(q)!=='done'){if(await mode(q)==='gap')await click(q,'#gonext');await click(q,'#ready');await q.clock.runFor(8300);await q.clock.fastForward(150000);await q.clock.runFor(300)}
  const s=await saved(q,'streak');ok('a game that runs past midnight counts for the day it began',s.day===10&&(await saved(q,'hist'))[10]!==undefined,JSON.stringify(s));await Promise.all([q.waitForNavigation(),click(q,'#home')]);await q.clock.runFor(600);ok('and Home then shows the new day',(await text(q,'#pair')).endsWith(' 11'))})(),
 (async()=>{const q=await open({block:true});ok('blocked saving shows a warning',await shown(q,'#nosave'));if(await mode(q)==='idle')await click(q,'#start');if(await mode(q)==='learn')await click(q,'#lskip');for(let i=0;i<5;i++){await level(q,[]);await finishLevel(q)}ok('and the game can still be finished',await mode(q)==='done'&&!q.errs.length,q.errs.join());await click(q,'#home');ok("and remembers today's result until it closes",(await text(q,'#start'))==="See today's result")
