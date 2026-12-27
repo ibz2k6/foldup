@@ -11,13 +11,15 @@ let bad=0;const ok=(name,pass,more='')=>{if(!pass)bad++;console.log(`${pass?'  o
 const DAY=864e5,START=Date.UTC(2026,11,20,12),noon=d=>START+(d-1)*DAY;
 (async()=>{
 const b=await chromium.launch();
-async function open({at=noon(10),save={},hash='',block=false,stuck=false}={}){
- const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Europe/London'}),p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
- await p.route('**/*',r=>r.request().url().split('#')[0]===URL?r.fulfill({contentType:'text/html',body:stuck?page0.replace('location.reload(),true','true'):page0}):r.abort());
+async function open({at=noon(10),save={},hash='',block=false,stuck=false,count=false,gpc=false,host=URL}={}){
+ const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Europe/London'}),p=await c.newPage();p.errs=[];p.sent=[];
+ const page1=count?page0.replace("const STATS='","const STATS='testcode'||'"):page0;p.on('pageerror',e=>p.errs.push(e.message));
+ await p.route('**/*',r=>r.request().url().startsWith('https://testcode.goatcounter.com/count')?(p.sent.push(new (require('url').URL)(r.request().url()).searchParams.get('p')),r.fulfill({contentType:'image/gif',body:''})):r.request().url().split('#')[0]===host?r.fulfill({contentType:'text/html',body:stuck?page1.replace('location.reload(),true','true'):page1}):r.abort());
+ if(count)await p.addInitScript(g=>{Object.defineProperty(Navigator.prototype,'webdriver',{get:()=>false});if(g)Object.defineProperty(Navigator.prototype,'globalPrivacyControl',{get:()=>true})},gpc); // the game never counts test browsers
  await p.clock.install({time:at});
  await p.addInitScript(([s,block])=>{if(block){const no=()=>{throw new DOMException('blocked','SecurityError')};Object.defineProperty(window,'localStorage',{get:no});return}
   if(!localStorage.getItem('seeded')){localStorage.setItem('seeded','1');for(const k in s)localStorage.setItem('smidge-'+k,typeof s[k]==='string'?s[k]:JSON.stringify(s[k]))}},[{learned:true,...save},block]);
- await p.goto(URL+hash);await p.clock.runFor(600);return p}
+ await p.goto(host+hash);await p.clock.runFor(600);return p}
 const click=(p,q)=>p.locator(q).dispatchEvent('click'),mode=p=>p.evaluate(()=>T.getS().mode),text=(p,q)=>p.textContent(q),shown=(p,q)=>p.locator(q).isVisible();
 const saved=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem('smidge-'+k)),k);
 const type=async(p,w)=>{await p.fill('#inp',w);await p.press('#inp','Enter')};
@@ -88,5 +90,22 @@ await Promise.all([
 (async()=>{const q=await open();await click(q,'#start');await level(q,[]);await finishLevel(q);await click(q,'#ready');const l=await text(q,'#modeline');ok('the climb wording allows a tie',l.includes("can't")&&!l.includes('must'),l);await q.clock.runFor(8300);
  const w=await q.evaluate(()=>{const S=T.getS(),L=S.lv[S.li],d=T.cdeck(L.c),a=d.it.get(L.a),z=d.it.get(L.z),m=T.uniq(d).filter(x=>x.g>a.g&&x.g<z.g),i=m.findIndex((x,i)=>m[i+1]?.g===x.g);return i<0?null:[m[i].n,m[i+1].n]});
  if(w){for(const x of w)await type(q,x);const c=await q.evaluate(()=>T.getS().res[T.getS().li].chain.map(x=>[x.n,x.p,x.lab]));ok('a typed tie is accepted for 1 point',c.length===2&&c[1][1]===1,JSON.stringify(c))}})()
+]);
+
+// ---- visitor counting
+const SITE='https://foldup.test/',games=(...d)=>Object.fromEntries(d.map(n=>['v2-'+n,{v:2}]));
+const sent=async p=>{await p.waitForTimeout(250);return p.sent}; // requests arrive a moment after the click that sends them
+await Promise.all([
+(async()=>{const q=await open({count:true,host:SITE,save:games(8,9)});ok('the counting notice is shown when counting is on',await shown(q,'#privacy')&&(await text(q,'#privacy')).includes('GoatCounter'));
+ await click(q,'#start');await level(q,['zzqwxyplk','zzqwxyplk','someone@mail.test']);await finishLevel(q);for(let i=1;i<5;i++){await level(q,[]);await finishLevel(q)}
+ const s=[...await sent(q)],one=n=>s.filter(x=>x===n).length===1;ok('a full game sends each step once',['/','start-daily','back-next-day','daily-level-1','daily-level-2','daily-level-3','daily-level-4','daily-level-5','daily-finished'].every(one),s.join(', '));
+ ok('an unknown word is sent once',s.filter(x=>x.startsWith('word/')).join().endsWith('/zzqwxyplk'),s.filter(x=>x.startsWith('word/')).join());ok('anything like an email address is never sent',!s.some(x=>/someone|mail/.test(x)));
+ const n=s.length;await click(q,'#home');await click(q,'#start');await click(q,'#again');await click(q,'#ready');ok('looking back or replaying does not count as another daily',!(await sent(q)).slice(n).some(x=>/daily|back|new/.test(x)),q.sent.slice(n).join())})(),
+(async()=>{for(const[d,want]of[[[],'new-player'],[[9],'back-next-day'],[[5],'back-same-week'],[[1],'back-later']]){const q=await open({count:true,host:SITE,save:games(...d)});await click(q,'#start');const got=(await sent(q)).filter(x=>/^(new|back|visitor)/.test(x)).join();ok(`last game ${d.length?'on day '+d:'never'} counts as ${want}`,got===want,got)}})(),
+(async()=>{const q=await open({count:true,host:SITE});await click(q,'#count-off');const n=(await sent(q)).length;await click(q,'#start');await level(q,['zzqwxyplk']);await q.reload();await q.clock.runFor(600);ok('nothing is sent after turning counting off, even after a refresh',(await sent(q)).length===n,q.sent.slice(n).join());
+ const r=await open({count:true,host:SITE,save:{nocount:true}});ok('the choice is remembered and explained',!(await sent(r)).length&&(await text(r,'#cstate')).includes('off for you'));await click(r,'#count-off');await click(r,'#start');ok('and can be turned back on',(await sent(r)).includes('start-daily'))})(),
+(async()=>{const q=await open({count:true,host:SITE,gpc:true});await click(q,'#start');ok('a browser that asks not to be tracked is not counted',!(await sent(q)).length)})(),
+(async()=>{const q=await open({host:SITE});await click(q,'#start');ok('with no code, nothing is sent and no notice shows',!(await sent(q)).length&&!await shown(q,'#privacy'));const r=await open({count:true});await click(r,'#start');ok('a copy opened off the real site is not counted',!(await sent(r)).length)})(),
+(async()=>{const q=await open({count:true,host:SITE,block:true});if(await mode(q)==='idle')await click(q,'#start');if(await mode(q)==='learn')await click(q,'#lskip');ok('players with blocked saving are not mistaken for new ones',(await sent(q)).includes('visitor-unknown')&&!q.sent.includes('new-player'),q.sent.join())})()
 ]);
 await b.close();console.log(bad?`\n${bad} failed`:'\nAll passed');process.exit(bad?1:0)})();

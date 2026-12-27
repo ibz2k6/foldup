@@ -149,6 +149,7 @@ input{flex:1;font:700 20px "Nunito Sans",system-ui,sans-serif;height:54px;paddin
 #chain li{background:var(--soft);border-radius:9px;padding:4px 10px;font-weight:700;font-size:15px}
 #chain span{font-weight:500;margin-left:6px}
 footer{margin-top:18px;font-size:14px;max-width:470px;background:var(--card);border-radius:3px;padding:10px 16px;opacity:.92}
+#privacy{margin-top:12px;border-top:2px dashed #b09f80;padding-top:2px}#privacy p{margin:8px 0;line-height:1.45}#privacy a{color:inherit}#cstate{font-weight:700}#cstate:empty{display:none}
 #dots{display:flex;gap:5px;margin-bottom:7px}#dots i{flex:1;height:10px;background:var(--soft);clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}#dots i.d{background:#6c9e4f}#dots i.n{background:var(--red)}
 #modeline{display:block;font-size:15px;line-height:1.3;margin-top:2px}#rule{margin-top:4px}
 #intro{text-align:center;padding:10px 0}#intro span{font-weight:900}#count{display:block;font-size:64px;color:var(--red)}
@@ -227,7 +228,7 @@ footer{margin-top:18px;font-size:14px;max-width:470px;background:var(--card);bor
 <div id="back"><h3>Come back tomorrow</h3><p id="streakline"></p><div class="row"><button class="chip brown" id="install" type="button" hidden>Add to home screen</button><a class="chip green" id="ics" href="reminder.ics" hidden>Calendar reminder</a><a class="chip lav" id="gcal" target="_blank" rel="noopener">Google Calendar reminder</a></div><p id="iostip" hidden>On iPhone: tap Share, then Add to Home Screen. Scores saved in the browser may not carry over, so do it early.</p></div>
 <div class="row"><button class="chip brown" id="home">Home</button><button class="chip green" id="next">Practice run</button><button class="chip lav" id="again">Replay today</button><button class="chip" id="cu" hidden>Copy unknown words</button></div>
 <p id="unk"></p><p class="sm" id="wait"></p></section>
-<footer>Numbers are typical values. Most city and country figures, mountains, rivers and many dates come from Wikidata, and birth years were checked there. Prices, sizes, lifespans and everyday times are estimates, so expect arguments.<span id="privacy" hidden> Foldup counts visits, levels played and words it did not know. It uses no cookies and no names.</span></footer>
+<footer>Numbers are typical values. Most city and country figures, mountains, rivers and many dates come from Wikidata, and birth years were checked there. Prices, sizes, lifespans and everyday times are estimates, so expect arguments.<div id="privacy" hidden><p><b>What Foldup counts.</b> To find out what to improve, it counts visits, levels started and finished, return visits, challenges and words it didn't know. The totals also show country, language, type of device and the site you came from. There are no cookies, names or adverts.</p><p>The counting is done by <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, which doesn't store your IP address.</p><p id="cstate" aria-live="polite"></p><button class="ghostbtn" id="count-off" type="button"></button></div></footer>
 </main>
 <script>{
 // grams: item/alias, item/alias ... (several items on a line are treated as equal weight)
@@ -5816,7 +5817,13 @@ const now=new Date,day=Math.max(1,Math.round((Date.UTC(now.getFullYear(),now.get
 // Visitor counting is off until a GoatCounter code goes here: sign up at goatcounter.com, then put 'mycode' for mycode.goatcounter.com
 const STATS='';
 const OWN=(()=>{try{return self===top&&!window.claude}catch{return false}})(); // on its own site, not inside another page
-const hit=(p,ev=true)=>{if(!STATS||!OWN||navigator.webdriver)return;new Image().src=`https://${STATS}.goatcounter.com/count?p=${encodeURIComponent(p)}${ev?'&e=true':'&r='+encodeURIComponent(document.referrer)}&rnd=${Math.random().toString(36).slice(2,7)}`};
+const counting=()=>/^[a-z0-9-]+$/.test(STATS)&&OWN&&location.protocol==='https:'&&!navigator.webdriver;
+// nothing is sent once a player turns counting off, or if their browser asks sites not to track
+const optedOut=()=>store.get('nocount')===true,asked=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
+const hit=(p,ev=true)=>{if(!counting()||asked||optedOut())return;new Image().src=`https://${STATS}.goatcounter.com/count?p=${encodeURIComponent(p)}${ev?'&e=true':'&r='+encodeURIComponent(document.referrer)}&rnd=${Math.random().toString(36).slice(2,7)}`};
+// how long since this browser last started a daily, read from the saved games and never sent as anything but one of these four
+const visitor=()=>{if(nosave)return'visitor-unknown';let last=0;try{for(const k of Object.keys(localStorage)){const m=k.match(/^smidge-v2-(\d+)$/);if(m&&+m[1]<day)last=Math.max(last,+m[1])}}catch{return'visitor-unknown'}
+ const gap=day-last;return!last?'new-player':gap===1?'back-next-day':gap<=7?'back-same-week':'back-later'};
 // a friend's score arrives in the link: #beat-<puzzle>-<points>, with -easy or -hard on the end
 const dared=()=>{const m=location.hash.match(/^#beat-(\d{1,5})-(\d{1,4})(?:-(easy|hard))?$/);return m&&{day:+m[1],p:+m[2],m:m[3]||''}};
 // several friends can challenge you on one day: all keeps every score, best first, and p and m are the one to beat
@@ -5985,14 +5992,14 @@ function tick(){const left=Math.max(0,(S.end-Date.now())/1000);
 function run(){clearInterval(tm);tm=setInterval(tick,100);tick()}
 function brief(){clearInterval(tm);S.mode='brief';S.end=0;S.g=0;combo=0;face('ok');$('msg').textContent='';$('msg').className='';$('time').textContent=LEVEL();$('bar').firstChild.style.transform='';$('clock').style.setProperty('--p',1);document.body.classList.remove('hurry');scrollTo(0,0);draw();save();note(392,0,.12);$('ready').focus({preventScroll:true})}
 function intro(){S.mode='intro';S.end=Date.now()+(store.get('hist')?5000:8000);draw();focus();save();note(440,0,.12);run()}
-$('ready').onclick=()=>{if(S.mode==='brief')intro()};
+$('ready').onclick=()=>{if(S.mode!=='brief')return;if(S.kind==='day')hit(`daily-level-${S.li+1}`);intro()};
 function startLevel(){S.mode='game';S.end=Date.now()+LEVEL()*1000;$('msg').textContent=`Go!`;draw();focus();save();const r=$('rulebox');r.className='';void r.offsetWidth;r.className='in';note(523,0,.2);act('hop');run()}
-function closeLevel(){clearInterval(tm);if(S.kind==='day')hit(`daily-level-${S.li+1}-done`);S.g=0;document.body.classList.remove('hurry');const p=lvPts(RES());face(p>=15?'wow':'ok');if(p>=10){act('yay');burst(18)}[0,2,4].forEach((i,j)=>note(tone(i+(p>12?3:0)),j*.1,.25));
+function closeLevel(){clearInterval(tm);S.g=0;document.body.classList.remove('hurry');const p=lvPts(RES());face(p>=15?'wow':'ok');if(p>=10){act('yay');burst(18)}[0,2,4].forEach((i,j)=>note(tone(i+(p>12?3:0)),j*.1,.25));
  if(S.li>=N-1)return finishDay();S.mode='gap';$('msg').textContent='';draw();save();$('gonext').focus({preventScroll:true})}
 function next(){if(S.mode!=='gap')return;S.li++;brief()}
 $('gonext').onclick=next;
 function finishDay(){clearInterval(tm);S.mode='done';const t=total();
- if(S.kind==='day'){const s=store.get('streak');if(s?.day!==day){const k=alive(s);store.set('streak',k?{day,n:k.n+1,f:k.saved?day:k.f}:{day,n:1,f:s?.f})}const H=store.get('hist')||{};if(H[day]===undefined){H[day]=t;store.set('hist',H);store.set('modes',{...store.get('modes'),[day]:mode()})}}
+ if(S.kind==='day'){const s=store.get('streak');if(s?.day!==day){const k=alive(s);store.set('streak',k?{day,n:k.n+1,f:k.saved?day:k.f}:{day,n:1,f:s?.f})}const H=store.get('hist')||{};if(H[day]===undefined){hit('daily-finished');H[day]=t;store.set('hist',H);store.set('modes',{...store.get('modes'),[day]:mode()})}}
  save();$('copied').textContent='';$('inp').blur();draw();scrollTo(0,0);kick('rank','stamp');face('wow');setTimeout(()=>{act('yay');burst(40,1)},300)}
 // ---------- how to play: tap through three small examples, no clock. Weights and points match the real game
 const LEARN=[
@@ -6012,12 +6019,12 @@ $('lnext').onclick=()=>{if(step<LEARN.length-1){step++;face('ok');lesson();if(st
 $('lskip').onclick=learned;$('teach').onclick=()=>learn(null);
 // a first-time player gets the examples before their first game, daily or practice
 const play=kind=>store.get('learned')||store.get('hist')?begin(kind):learn(kind);
-function begin(kind){if(kind!=='free'&&newDay())return;clearInterval(tm);S=fresh(kind,kind==='free'?practice():today());hit('start-'+(kind==='free'?'practice':kind==='day'?'daily':kind));if(kind==='day'&&store.get('streak')?.day===day-1)hit('back-next-day');brief()}
+function begin(kind){if(kind!=='free'&&newDay())return;clearInterval(tm);S=fresh(kind,kind==='free'?practice():today());hit('start-'+(kind==='free'?'practice':kind==='day'?'daily':kind));if(kind==='day'&&counting()&&!asked&&!optedOut())hit(visitor());brief()}
 $('f').onsubmit=e=>{e.preventDefault();const raw=$('inp').value.trim();$('inp').value='';focus();
  if(S.mode==='gap')return next();if(S.mode!=='game'||!raw)return;S.g=0;$('undo').hidden=true;
  const x=find(raw),c=last(),K=C(),q=LV().mode==='quick',as=x?.guess?`Read "${raw}" as ${nm(x)}. `:'',N1=x&&upn(nm(x));
  const fail=why=>{combo=0;if(as)return say(`${as}${why} No penalty, that was our guess.`,1);if(!S.easy)S.end-=1000;save();say(`${why} ${S.easy?'No penalty on easy.':'1 second gone.'}`,1);tick()};
- if(!x){if(!RES().unk.includes(raw)){RES().unk.push(raw);if(!elsewhere(raw))hit('word/'+C().t+'/'+norm(raw).slice(0,30))}save();const b=D().base&&look(raw,D().base);
+ if(!x){if(!RES().unk.includes(raw)){RES().unk.push(raw);if(!elsewhere(raw)&&!/@|\d{4}/.test(raw))hit('word/'+C().t+'/'+norm(raw).slice(0,30))}save();const b=D().base&&look(raw,D().base);
   return say(`${b?`${upn(b.n)} isn't ${art(K.noun)}.`:elsewhere(raw)?`We know "${raw}", but not as ${art(K.noun)}.`:`Don't know "${raw}".`} No penalty, try another.`,1)}
  if(x.a[0]===Z().a[0])return say(`${as}${N1} is the limit itself. No penalty.`,1);
  if([A(),...chain()].some(y=>y.a[0]===x.a[0]))return say(`${as}You already have ${N1}. No penalty.`,1);
@@ -6034,16 +6041,18 @@ $('again').onclick=()=>begin('replay');$('skip').onclick=$('next').onclick=()=>p
 $('hard').onclick=()=>{diff={normal:'easy',easy:'hard',hard:'normal'}[diff];store.set('diff',diff);if(S.mode==='idle'){S.hard=diff==='hard';S.easy=diff==='easy'}draw()};
 $('units').onclick=()=>{lb=!lb;store.set('lb',lb);draw();if(inLevel())focus()};
 $('snd').onclick=()=>{mute=!mute;store.set('mute',mute);$('snd').textContent=mute?'Sound off':'Sound on';note(523)};
-const copy=async t=>{try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. Paste it anywhere.'}catch{$('copied').textContent=t}};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. Paste it anywhere.';return true}catch{$('copied').textContent=t}};
 // today's result carries your score, so a friend who opens it sees what to beat
 const dareLink=()=>LINK+(S.kind==='day'?`#beat-${day}-${total()}${S.hard?'-hard':S.easy?'-easy':''}`:'');
 $('share').onclick=()=>copy(`🐐 Foldup ${S.kind==='day'?'#'+day:S.kind==='replay'?'#'+day+' (replay)':'practice'}${S.hard?' (hard)':S.easy?' (easy)':''}: ${plural(total(),'point')}, ${rank(total())} (rank ${rankI(total())+1}/${RANK.length})\n`+S.res.map((r,i)=>`${['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣'][i]} ${r.chain.map(SQ).join('')||'⬜'} +${lvPts(r)}`).join('\n')+'\n'+dareLink());
-$('dareout').onclick=async()=>{const text=`I got ${plural(total(),'point')} on Foldup no. ${day}${S.hard?' (hard)':S.easy?' (easy)':''}. Can you beat me?`,url=dareLink();hit('challenge-sent');
- if(OWN&&navigator.share)try{return await navigator.share({text,url})}catch(e){if(e.name==='AbortError')return}
- copy(text+'\n'+url)};
+$('dareout').onclick=async()=>{const text=`I got ${plural(total(),'point')} on Foldup no. ${day}${S.hard?' (hard)':S.easy?' (easy)':''}. Can you beat me?`,url=dareLink();
+ if(OWN&&navigator.share)try{await navigator.share({text,url});return hit('challenge-sent')}catch(e){if(e.name==='AbortError')return}
+ if(await copy(text+'\n'+url))hit('challenge-sent')};
 $('cu').onclick=()=>copy([...new Set(S.res.flatMap(r=>r.unk))].join('\n'));
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>scene(),120)});
-const boot=d=>{if(valid(d)&&d.kind)S=d;if(S.mode==='learn')S.mode='idle';draw();requestAnimationFrame(()=>requestAnimationFrame(()=>$('sky').classList.remove('now')));hit('/',false);$('privacy').hidden=!STATS||!OWN;
+const tally=()=>{const off=optedOut();$('privacy').hidden=!counting();$('count-off').hidden=asked;$('count-off').textContent=off?'Turn counting back on':'Turn counting off for me';$('cstate').textContent=asked?'Your browser asks sites not to track you, so nothing is counted.':off?'Counting is off for you. Nothing is sent.':''};
+$('count-off').onclick=()=>{store.set('nocount',!optedOut());tally()};
+const boot=d=>{if(valid(d)&&d.kind)S=d;if(S.mode==='learn')S.mode='idle';draw();requestAnimationFrame(()=>requestAnimationFrame(()=>$('sky').classList.remove('now')));hit('/',false);tally();
  if(S.mode==='intro')intro();else if(S.mode==='brief')brief();else if(S.mode==='game'){if(S.end>Date.now())run();else closeLevel()}
  setTimeout(()=>CATS.forEach((_,i)=>cdeck(i)),400)};
 boot();
