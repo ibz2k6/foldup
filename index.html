@@ -1,8 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Foldup daily game</title>
-<meta name="claude:search" content="Foldup is a daily word and estimation game in the family of Wordle and Krillion. Each day has five timed levels (40 seconds rising to 80), each a different secret category such as animals by weight, people by year born, films by year or countries by population. Quick draw levels take any answer between two limits; climb levels need each answer to beat the last. Every answer is rated and scored as Kami, an origami mountain goat, hops up paper ledges through a folded paper world, and the result can be copied without spoilers.">
+<meta name="claude:search" content="Foldup is a daily word and estimation game in the family of Wordle and Krillion. Each day has five timed levels (40 seconds rising to 80), each a different secret category such as animals by weight, people by year born, films by year or countries by population. A short tap-through example teaches the rules. In between levels take any answer between two limits; climb levels need each answer to beat the last. Every answer is rated and scored as Kami, an origami mountain goat, hops up paper ledges through a folded paper world, and the result can be copied without spoilers.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free daily game. Name things that fit: heavier than an apple, lighter than a car. Five quick levels, new every day.">
+<link rel="canonical" href="https://ibz2k6.github.io/foldup/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Foldup"><meta property="og:url" content="https://ibz2k6.github.io/foldup/">
+<meta property="og:title" content="Foldup: the daily game of what fits"><meta property="og:description" content="Heavier than an apple, lighter than a car. Name what fits before the clock runs out. New every day, free.">
+<meta property="og:image" content="https://ibz2k6.github.io/foldup/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kami, an origami goat, on a paper mountain beside the words Foldup, the daily game of what fits">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Foldup"><meta name="theme-color" content="#e07a4f">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito+Sans:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--ink:light-dark(#3b2a1a,#f3e7d3);--card:light-dark(#fffaf0,#2b2438);--soft:light-dark(#f3e4c8,#3d3350);--fold:light-dark(#e3d3b5,#4a3f5e);--btn:light-dark(#3b2a1a,#e9b949);--btnink:light-dark(#fffaf0,#3b2a1a);--red:#c8553a;--deep:#8f3a22;--s1:#f6dcc4;--s2:#f3c9a0;--s3:#8a4a5a;--g1:#e07a4f;--g2:#b9532f;--night:0%;--cx:50%}
@@ -78,6 +85,12 @@ p{margin:10px 0}
 #ready{animation:breathe 1.6s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.04)}}
 /* interface */
+#dare,#versus{background:#cfe6b4;color:#2b1d10;font-weight:700;padding:10px 14px;border-radius:3px}#dareout{margin-top:14px}#back{margin-top:20px;background:var(--soft);border-radius:4px;padding:14px 16px}#back h3,#back p{margin:0 0 10px}#back p{font-size:15px;line-height:1.4}#back .row{margin:0 0 10px}
+a.chip{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:900}a.chip:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px #2b0f0c}
+#how b,#lhead{display:block}.eg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:5px;font-weight:700;font-size:15px}.eg i{font-style:normal;background:var(--card);border-radius:3px;padding:2px 9px}.eg i.y{background:#cfe6b4;color:#2b1d10}
+#learn{margin-top:210px}@media(max-width:859px) and (max-height:700px){#learn{margin-top:24px}}#lhead{font-weight:900;font-size:15px}#lask{font-size:18px;line-height:1.4;margin:10px 0 14px}#lrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;font-weight:900}
+#lrow i{font-style:normal;background:var(--soft);border-radius:4px;padding:8px 13px}#lrow i.q{background:none;border:2.5px dashed light-dark(#8a6a4a,#8a7aa8);padding:6px 16px}#lrow i.y{background:#cfe6b4;color:#2b1d10}
+#lopts{display:flex;flex-wrap:wrap;gap:10px}#lopts .chip:disabled{opacity:.45;cursor:default}#lsay{min-height:2.8em;font-weight:700;line-height:1.4;margin:14px 0}#lsay.bad{color:light-dark(#9c1608,#ffb3a3)}#lsay.ok{color:light-dark(#2f6a2b,#a9dc8f)}#lend{margin:14px 0 18px;padding-left:22px;display:grid;gap:8px;line-height:1.4}
 main{position:relative;max-width:1180px;margin:auto;padding:14px max(14px,3vw) 40px}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 h1{font-size:38px;color:#fffaf0;text-shadow:-1px -1px 0 #5a3d24,1px -1px 0 #5a3d24,-1px 1px 0 #5a3d24,3px 3px 0 #c8553a,6px 6px 0 #5a3d24;letter-spacing:.5px}
@@ -150,7 +163,7 @@ footer{margin-top:18px;font-size:14px;max-width:470px;background:var(--card);bor
 .playing footer,body:not(.playing) #lid b{display:none}
 @media(max-width:859px){.playing header{display:none}#nums b{font-size:28px}#clock{width:56px;height:56px}#clock b{font-size:22px!important}#game{padding:10px 14px 8px}#rulebox{padding:6px 12px;margin:6px 0}#rulebox b{font-size:16px;display:inline}#rulebox #rule{display:block}#more{display:inline;margin-right:6px}#cur{display:inline;font-size:21px}#msg{font-size:15px;min-height:2.6em;margin-top:6px}input{height:50px}form{margin-top:8px}}
 @media(max-width:400px){h1{font-size:29px}header button{padding:6px 10px}}
-@media(min-width:860px){:root{--cx:70%}#idle,#done,#game{margin-top:3vh}.panel{padding:26px}h1{font-size:44px}.ledge{max-width:22vw}}
+@media(min-width:860px){:root{--cx:70%}#idle,#learn,#done,#game{margin-top:3vh}.panel{padding:26px}h1{font-size:44px}.ledge{max-width:22vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -193,15 +206,15 @@ footer{margin-top:18px;font-size:14px;max-width:470px;background:var(--card);bor
 </svg></div><div id="fx"></div><div id="talk" hidden></div>
 </div></div>
 <main>
-<header><h1>Foldup</h1><div><button id="snd">Sound on</button><button id="hard">Level: Normal</button><button id="units" aria-label="Switch between metric and US units">Metric</button></div></header>
+<header><h1>Foldup</h1><div><button id="snd">Sound on</button><button id="hard">Mode: Normal</button><button id="units" aria-label="Switch between metric and US units">Metric</button></div></header>
 <section id="idle" class="panel"><h2 id="pair"></h2>
+<p id="dare" hidden></p><p>Name things that fit. The clock is ticking.</p>
 <ul id="how">
-<li><svg viewBox="0 0 32 32"><path d="M4 6h24v22H4z" fill="#fffaf0"/><path d="M4 6h24v6H4z" fill="#d9453a"/><text x="16" y="26" text-anchor="middle" font-size="13" font-weight="900" fill="#5a3d24" font-family="Georgia,serif">5</text></svg><span><b>5 levels a day</b>, each a new mystery category.</span></li>
-<li><svg viewBox="0 0 32 32"><path d="M3 16h26" stroke="#5a3d24" stroke-width="2.5" stroke-dasharray="3 3"/><circle cx="6" cy="16" r="5" fill="#3a9e96"/><circle cx="26" cy="16" r="5" fill="#3a9e96"/><path d="M16 9l4 7-4 7-4-7z" fill="#e9b949"/></svg><span><b>Quick draw:</b> name things that fit between two ends.</span></li>
-<li><svg viewBox="0 0 32 32"><path d="M3 28h8v-7h7v-7h7V6h4v22z" fill="#e07a4f"/><path d="M11 28v-7h7v-7h7V6h4" fill="none" stroke="#b9532f" stroke-width="2"/></svg><span><b>Climb:</b> each answer must beat the last. Smaller steps score more.</span></li>
-<li><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#8bbf6a"/><path d="M9 16l5 5 9-10" fill="none" stroke="#fffaf0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Relax:</b> typos are fine. A wrong answer only costs 1 second.</span></li>
+<li><span><b>In between levels</b><span class="eg"><i>Apple</i>&lt;<i class="y">Dog</i>&lt;<i>Car</i></span></span></li>
+<li><span><b>Climb levels</b><span class="eg"><i>Cat</i>&lt;<i class="y">Fox</i>&lt;<i class="y">Dog</i>&lt;<i class="y">Lion</i></span></span></li>
 </ul>
-<button class="go" id="start">Start</button><button class="ghostbtn" id="skip">Practice run instead</button><p class="sm" id="best"></p><p class="sm" id="stats"></p></section>
+<button class="go" id="start">Start</button><button class="ghostbtn" id="teach">How to play</button><button class="ghostbtn" id="skip">Practice run instead</button><p class="sm" id="best"></p><p class="sm" id="stats"></p></section>
+<section id="learn" class="panel" hidden><span id="lhead"></span><h2 id="ltitle"></h2><p id="lask"></p><div id="lrow"></div><div id="lopts"></div><ul id="lend" hidden><li>There are 5 levels. You type your own answers.</li><li>Typos are fine. Words we don't know cost nothing.</li><li>An answer that doesn't fit costs 1 second.</li><li>The clock waits until you press Ready.</li></ul><p id="lsay" aria-live="polite"></p><button class="go" id="lnext" type="button">Next</button><button class="ghostbtn" id="lskip" type="button">Skip</button></section>
 <section id="game" class="panel" hidden>
 <div id="nums"><div id="clock"><b class="big" id="time">40</b></div><div id="mid"><div id="dots"></div><div id="bar"><i></i></div></div><div id="ptsbox"><b class="big" id="pts">0</b>points</div></div>
 <div id="rulebox"><b id="meas"></b><span id="modeline"></span><b id="rule"></b><span id="hint"></span></div>
@@ -210,11 +223,11 @@ footer{margin-top:18px;font-size:14px;max-width:470px;background:var(--card);bor
 <div id="play"><div id="more"></div><h2 id="cur"></h2><div id="lim"></div></div>
 <div id="gap" hidden><span id="gl"></span><h2 id="gt"></h2><div id="gstrip" class="strip"></div><p id="gs" aria-live="polite"></p><p id="gx"></p><p id="gb"></p><button class="go" id="gonext" type="button">Next level</button></div>
 <form id="f"><input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer" placeholder="Type a thing"><button id="add" class="mustard">Add</button></form><p id="msg" aria-live="polite"></p><button class="alt" id="undo" type="button" hidden>Not what I meant</button></section>
-<section id="done" class="panel" hidden><span id="rank"></span><h2 id="res"></h2><p id="sub"></p><ol id="levels"></ol><p id="key">How scoring works. Climb: +5 for a tiny step (perfect fold), +3 tight step, +2 good step or dead level, +1 big leap. Quick draw: +3 right near either end, +2 anywhere else. Rare answers get +2 extra.</p><h3 id="lh">Ranks</h3><p id="tonext"></p><ol id="ladder"></ol>
-<button class="go teal" id="share">Copy result</button><p id="copied" aria-live="polite"></p>
+<section id="done" class="panel" hidden><span id="rank"></span><h2 id="res"></h2><p id="sub"></p><p id="versus" hidden></p><button class="go teal" id="dareout">Challenge a friend</button><button class="ghostbtn" id="share">Copy result</button><p id="copied" aria-live="polite"></p><ol id="levels"></ol><p id="key">How scoring works. Climb: +5 for a tiny step (perfect fold), +3 tight step, +2 good step or dead level, +1 big leap. In between: +3 right near either end, +2 anywhere else. Rare answers get +2 extra.</p><h3 id="lh">Ranks</h3><p id="tonext"></p><ol id="ladder"></ol>
+<div id="back"><h3>Come back tomorrow</h3><p id="streakline"></p><div class="row"><button class="chip brown" id="install" type="button" hidden>Add to home screen</button><a class="chip green" id="ics" href="reminder.ics" hidden>Calendar reminder</a><a class="chip lav" id="gcal" target="_blank" rel="noopener">Google Calendar reminder</a></div><p id="iostip" hidden>On iPhone: tap Share, then Add to Home Screen. Scores saved in the browser may not carry over, so do it early.</p></div>
 <div class="row"><button class="chip brown" id="home">Home</button><button class="chip green" id="next">Practice run</button><button class="chip lav" id="again">Replay today</button><button class="chip" id="cu" hidden>Copy unknown words</button></div>
 <p id="unk"></p><p class="sm" id="wait"></p></section>
-<footer>Numbers are typical values. Most city and country figures, mountains, rivers and many dates come from Wikidata, and birth years were checked there. Prices, sizes, lifespans and everyday times are estimates, so expect arguments.</footer>
+<footer>Numbers are typical values. Most city and country figures, mountains, rivers and many dates come from Wikidata, and birth years were checked there. Prices, sizes, lifespans and everyday times are estimates, so expect arguments.<span id="privacy" hidden> Foldup counts visits, levels played and words it did not know. It uses no cookies and no names.</span></footer>
 </main>
 <script>{
 // grams: item/alias, item/alias ... (several items on a line are treated as equal weight)
@@ -4646,7 +4659,7 @@ const MEAS=[
  {t:'Price',note:'What it usually costs',src:[PRICE,PRICE2],more:'Costs more than',under:'Stay cheaper than',low:'Too cheap',f:fPrice,pairs:[['banana','house'],['pencil','laptop'],['penny','car'],['pizza','private jet'],['egg','yacht'],['stamp','horse'],['burger','helicopter'],['book','wedding']]},
  {t:'Size',note:'Height or length, whichever is longer',src:[SIZE,SIZE2],more:'Bigger than',under:'Stay smaller than',low:'Too small',f:fSize,pairs:[['ant','elephant'],['grape','house'],['mouse','blue whale'],['coin','car'],['human','mountain'],['flea','cat'],['banana','bus'],['car','city']]},
  {t:'Calories',note:'Food and drink only',src:[CAL,CAL2],more:'More calories than',under:'Stay under',low:'Too few',f:fCal,pairs:[['grape','pizza'],['strawberry','big mac'],['olive','burger'],['cherry','wedding cake'],['carrot','burrito'],['mushroom','turkey'],['lemon','milkshake'],['tomato','dozen donuts']]},
- {t:'Time',note:'How long it lasts, takes or lives',src:[TIME,TIME2],more:'Longer than',under:'Stay shorter than',low:'Too short',f:fTime,miss:'time',pairs:[['blink','year'],['song','pregnancy'],['sneeze','football match'],['kiss','human life'],['heartbeat','week'],['shower','century'],['yawn','mortgage'],['minute','pyramid']]},
+ {t:'Time',note:'How long it lasts, takes or lives',src:[TIME,TIME2],more:'Lasts longer than',under:'Stay shorter than',low:'Too short',f:fTime,miss:'time',pairs:[['blink','year'],['song','pregnancy'],['sneeze','football match'],['kiss','human life'],['heartbeat','week'],['shower','century'],['yawn','mortgage'],['minute','pyramid']]},
  {t:'People',note:'How many live there',src:[POP,POP2],more:'More people than',under:'Stay smaller than',low:'Too few',miss:'population',plain:1,f:g=>(g>=1e9?+(g/1e9).toPrecision(3)+' billion':g>=1e6?+(g/1e6).toPrecision(3)+' million':Math.round(g).toLocaleString('en'))+' people',pairs:[['monaco','china'],['greenland','brazil'],['iceland','india'],['vatican city','usa'],['san marino','japan'],['malta','russia'],['venice','nigeria'],['luxembourg','indonesia']]},
  {t:'Year',note:'When it began or was born',src:[YEAR,YEAR2],more:'Newer than',under:'Stay before',low:'Too early',miss:'year',plain:1,lin:1,f:g=>String(g),pairs:[['telephone','iphone'],['titanic','squid game'],['car','minecraft'],['coca cola','facebook'],['mickey mouse','tiktok'],['piano','television'],['light bulb','harry potter'],['chocolate bar','netflix']]}];
 // ---------- round state
@@ -4737,6 +4750,16 @@ function daily(n){const r=rng(n*7919+13),mix=2*n+Math.floor(n/7);return SLOT.map
  const o=deal(s,c);if(c&&o[0]===deal(s,c-1).at(-1))[o[0],o[1]]=[o[1],o[0]];return gen(r,o[n%len],mode,rule,c)})}
 function practice(){const r=Math.random,used=[];return SLOT.map(([mode,rule],s)=>{const pool=POOL[s].filter(i=>!used.includes(i)),i=pool[Math.floor(r()*pool.length)];used.push(i);return gen(r,i,mode,rule,Math.floor(r()*1e6))})}
 const now=new Date,day=Math.max(1,Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,11,20))/864e5)+1),KEY='v2-'+day,TIMES=[40,50,60,70,80],N=5,LEVEL=()=>Math.round(TIMES[S.li]*(S.hard?.75:S.easy?1.5:1));
+// Visitor counting is off until a GoatCounter code goes here: sign up at goatcounter.com, then put 'mycode' for mycode.goatcounter.com
+const STATS='';
+const OWN=(()=>{try{return self===top&&!window.claude}catch{return false}})(); // on its own site, not inside another page
+const hit=(p,ev=true)=>{if(!STATS||!OWN||navigator.webdriver)return;new Image().src=`https://${STATS}.goatcounter.com/count?p=${encodeURIComponent(p)}${ev?'&e=true':'&r='+encodeURIComponent(document.referrer)}&rnd=${Math.random().toString(36).slice(2,7)}`};
+// a friend's score arrives in the link: #beat-<puzzle>-<points>, with -easy or -hard on the end
+const dared=()=>{const m=location.hash.match(/^#beat-(\d{1,5})-(\d{1,4})(?:-(easy|hard))?$/);return m&&{day:+m[1],p:+m[2],m:m[3]||''}};
+const rival=()=>{const r=store.get('rival');return r?.day===day?r:null};
+const takeDare=()=>{const r=dared();if(r?.day===day&&JSON.stringify(r)!==JSON.stringify(rival())){store.set('rival',r);hit('challenge-opened')}};takeDare();
+// a streak survives one missed day a week
+const alive=s=>!s?null:s.day>=day-1?s:s.day===day-2&&(!s.f||day-s.f>=7)?{...s,saved:true}:null;
 const today=()=>daily(day),LINK='https://ibz2k6.github.io/foldup/';
 const fresh=(kind,lv)=>({v:2,kind,lv,li:0,mode:'idle',res:lv.map(()=>({chain:[],unk:[]})),end:0,hard:diff==='hard',easy:diff==='easy'});
 const valid=s=>s?.v===2&&Array.isArray(s.lv)&&s.lv.length===N&&s.lv.every(L=>CATS[L.c]&&cdeck(L.c).it.get(L.a)&&cdeck(L.c).it.get(L.z)&&RULES[L.u]!==undefined||L.u===-1);
@@ -4797,7 +4820,7 @@ function scene(isNew){const on=inLevel()&&S.mode!=='brief';paint(inLevel()?C().l
   $('ledges').innerHTML=h;$('lid').firstChild.textContent=`Limit: ${the(Z())}, ${fmt(z)}`}
  else $('ledges').innerHTML='';
  $('lid').style.bottom=top+'px';$('lid').hidden=!on;$('pole').style.height=(on?top:112)+'px';$('pole').hidden=!on;
- $('me').style.bottom=y+'px';$('talk').style.bottom=y+70+'px';{const t=S.mode==='idle'?"Hi, I'm Kami! Ready to climb?":S.mode==='done'?['Tomorrow we go higher!','Not bad at all!','Nice climbing!','Great climbing!','Brilliant!','Amazing climbing!','Incredible!','Legendary!'][rankI(total())]:'';$('talk').hidden=!t;if(t&&$('talk').textContent!==t)$('talk').textContent=t}$('pop').style.bottom=y+132+'px';
+ $('me').style.bottom=y+'px';$('talk').style.bottom=y+70+'px';{const t=S.mode==='idle'?"Hi, I'm Kami!":S.mode==='learn'?'Have a go!':S.mode==='done'?['Tomorrow we go higher!','Not bad at all!','Nice climbing!','Great climbing!','Brilliant!','Amazing climbing!','Incredible!','Legendary!'][rankI(total())]:'';$('talk').hidden=!t;if(t&&$('talk').textContent!==t)$('talk').textContent=t}$('pop').style.bottom=y+132+'px';
  const wide=innerWidth>=860,box=$('game').getBoundingClientRect();
  const at=wide?(on?innerHeight*.62:innerHeight*.8):on?box.bottom+scrollY+128:212;
  $('sky').style.transform=`translateY(${Math.round(at-(SKY-y))}px)`}
@@ -4810,25 +4833,32 @@ function act(c){const e=$('me');e.className='';void e.offsetWidth;e.className=c}
 function pop(lab,t,c){const e=$('pop');e.innerHTML=(lab?`<small>${esc(lab)}</small>`:'')+esc(t);e.className='';void e.offsetWidth;e.className='on '+(c||'')}
 // ---------- drawing the interface
 const RANK=[[0,'Stomper'],[15,'Heavy stepper'],[30,'Steady climber'],[50,'Tiptoer'],[70,'Feather foot'],[95,'Mountain goat'],[120,'Summit seeker'],[150,'Origami master']],rankI=n=>RANK.findLastIndex(r=>n>=r[0]),rank=n=>RANK[rankI(n)][1];
+// the rules in plain words, built from each category's own comparison
+const UP={'Heavier than':'be heavier than','Faster than':'be faster than','Costs more than':'cost more than','Bigger than':'be bigger than','More calories than':'have more calories than','Lasts longer than':'last longer than','More people than':'have more people than','Newer than':'be newer than','Lives longer than':'live longer than','Later than':'be from a later year than','Born after':'be born after','Taller than':'be taller than','Longer than':'be longer than','Holds more than':'hold more than'};
+const that=K=>K.more==='Born after'?'born after':'that '+UP[K.more].replace(/^be /,'are ');
+const beat=K=>`must ${UP[K.more]} your last one`;
+const MANY={'food or drink':'foods or drinks','famous person':'famous people','building or landmark':'buildings or landmarks','stadium or arena':'stadiums or arenas',country:'countries',city:'cities'},many=K=>MANY[K.noun]||K.noun+'s';
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 // only first plays of the daily are kept in hist, so practice and replays can't set the best day
 const bestDay=()=>Math.max(0,...Object.values(store.get('hist')||{}));
 const stats=()=>{const v=Object.values(store.get('hist')||{});return v.length?`Days played: ${v.length}. Average: ${Math.round(v.reduce((a,b)=>a+b,0)/v.length)} points.`:''};
 function draw(isNew){const m=S.mode,on=inLevel();if(m!==draw.m){draw.m=m;const id={idle:'idle',brief:'brief',intro:'intro',game:'play',gap:'gap',done:'done'}[m];if(id&&!still())requestAnimationFrame(()=>kick(id,'enter'));if(m==='idle')setTimeout(()=>{if(S.mode==='idle')act('wave')},700)}
- document.body.classList.toggle('playing',on);$('idle').hidden=m!=='idle';$('game').hidden=!on;$('done').hidden=m!=='done';
- $('units').textContent=lb?'US units':'Metric';$('snd').textContent=mute?'Sound off':'Sound on';$('snd').setAttribute('aria-pressed',String(!mute));$('hard').textContent='Level: '+cap(diff);$('hard').setAttribute('aria-label',`Difficulty: ${diff}. Press to change.`);
+ document.body.classList.toggle('playing',on);$('idle').hidden=m!=='idle';$('learn').hidden=m!=='learn';$('game').hidden=!on;$('done').hidden=m!=='done';
+ $('units').textContent=lb?'US units':'Metric';$('snd').textContent=mute?'Sound off':'Sound on';$('snd').setAttribute('aria-pressed',String(!mute));$('hard').textContent='Mode: '+cap(diff);$('hard').setAttribute('aria-label',`Difficulty: ${diff}. Press to change.`);
  if(m==='idle'){const sv=store.get(KEY),dn=S.kind==='day'&&sv?.mode==='done',mid=S.kind==='day'&&valid(sv)&&sv.mode!=='idle'&&!dn;
   $('pair').textContent=S.kind==='free'?'Practice run':`Daily Foldup no. ${day}`;$('start').textContent=dn?"See today's result":mid?'Carry on':'Start';$('skip').hidden=S.kind!=='day';
-  const st=store.get('streak'),b=bestDay();$('best').textContent=[st&&st.day>=day-1?`Daily streak: ${st.n}`:'',b?`Your best day: ${b} points`:''].filter(Boolean).join('. ');$('stats').textContent=[stats(),S.hard?'Hard mode is on: 25% less time and no typo help.':S.easy?'Easy mode is on: 50% more time, no rules, and wrong answers cost no time.':''].filter(Boolean).join(' ')}
+  const st=alive(store.get('streak')),b=bestDay(),r=dared()||rival();
+  $('dare').hidden=!r;if(r)$('dare').textContent=r.day===day?`A friend scored ${plural(r.p,'point')} today${r.m?` on ${r.m}`:''}. Can you beat it?`:`Your friend scored ${plural(r.p,'point')} on no. ${r.day}. Today is a new puzzle, so set a score and challenge them back.`;
+  $('best').textContent=[st?`Daily streak: ${st.n}${st.saved?". You missed yesterday, but it's safe if you play today":''}`:'',b?`Your best day: ${b} points`:''].filter(Boolean).join('. ');$('stats').textContent=[stats(),S.hard?'Hard mode is on: 25% less time and no typo help.':S.easy?'Easy mode is on: 50% more time, no rules, and wrong answers cost no time.':''].filter(Boolean).join(' ')}
  if(on){const L=LV(),K=C(),q=L.mode==='quick';
   $('dots').innerHTML=S.lv.map((_,i)=>`<i class="${i<S.li?'d':i===S.li?'n':''}"></i>`).join('');{const p=String(total());if($('pts').textContent!==p){$('pts').textContent=p;kick('pts','bump')}}
-  $('meas').textContent=`Level ${S.li+1}: ${K.t}`;$('modeline').textContent=m==='brief'?'':q?`Quick draw: anything in between.`:`Climb: beat your last answer.`;
-  $('rule').textContent=R().t;$('rule').hidden=L.u<0||S.easy;$('hint').textContent=R().hint?.(letters(last().n),chain().map(x=>letters(x.n)))||'';
+  $('meas').textContent=`Level ${S.li+1}: ${K.t}`;$('modeline').textContent=m==='brief'?'':q?`Name ${many(K)} between the two. Any order.`:`Each answer ${beat(K)}.`;
+  $('rule').textContent='Extra rule: '+R().t;$('rule').hidden=L.u<0||S.easy;$('hint').textContent=R().hint?.(letters(last().n),chain().map(x=>letters(x.n)))||'';
   $('brief').hidden=m!=='brief';$('f').hidden=m==='brief'||m==='gap';$('msg').hidden=m==='brief'||m==='gap';$('rulebox').hidden=m==='brief'||m==='intro'||m==='gap';$('intro').hidden=m!=='intro';
   if(m==='brief'){$('blvl').textContent=`Level ${S.li+1} of ${N}, ${LEVEL()} seconds`;$('bcat').textContent=K.t;
-   $('bmode').textContent=q?`Quick draw. Name ${K.noun==='thing'?'things':K.noun==='country'?'countries':K.noun==='city'?'cities':K.noun+'s'} that fit between two ends.`:`Climb. Each answer must beat the last. Smaller steps score more.`;
-   $('brule').textContent=L.u>=0&&!S.easy?`Rule: ${R().t}`:'No rule this level.'}
-  if(m==='intro')$('ends').innerHTML=`<span>${q?'Anything between':'Climb from'}</span><b>${esc(upn(nm(A())))}</b><small>${esc(fmt(A().g))}</small><span>${q?'and':'up to'}</span><b>${esc(upn(nm(Z())))}</b><small>${esc(fmt(Z().g))}</small>${L.u>=0&&!S.easy?`<em>Rule: ${esc(R().t)}</em>`:''}`;$('play').hidden=m!=='game';$('gap').hidden=m!=='gap';$('lvl').textContent=`Level ${S.li+1} of ${N}, ${LEVEL()} seconds`;
+   $('bmode').textContent=q?`Name ${many(K)} that fit between two limits. Any order, as many as you can.`:`Name ${many(K)}. Each answer ${beat(K)}. Small steps score more.`;
+   $('brule').hidden=L.u<0||S.easy;$('brule').textContent=`Extra rule: ${R().t}`}
+  if(m==='intro')$('ends').innerHTML=`<span>${q?`Name ${many(K)} ${that(K)}`:'Start above'}</span><b>${esc(upn(nm(A())))}</b><small>${esc(fmt(A().g))}</small><span>${q?'but '+K.under[0].toLowerCase()+K.under.slice(1):'and stop before'}</span><b>${esc(upn(nm(Z())))}</b><small>${esc(fmt(Z().g))}</small>${L.u>=0&&!S.easy?`<em>Extra rule: ${esc(R().t)}</em>`:''}`;$('play').hidden=m!=='game';$('gap').hidden=m!=='gap';$('lvl').textContent=`Level ${S.li+1} of ${N}, ${LEVEL()} seconds`;
   if(m==='game'){if(q){$('more').textContent='Anything between';$('cur').textContent=`${upn(nm(A()))} and ${upn(nm(Z()))}`;$('lim').textContent=`${cap(fmt(A().g))} to ${fmt(Z().g)}. ${plural(chain().length,'answer')} so far.`}
    else{$('more').textContent=K.more;$('cur').textContent=upn(nm(last()));$('lim').textContent=`${cap(fmt(last().g))}. ${K.under} ${the(Z())}, ${fmt(Z().g)}.`}}
   if(m==='gap')gapInfo();
@@ -4846,11 +4876,24 @@ function finish(){const t=total(),all=S.res.flatMap(r=>r.chain),unk=[...new Set(
  $('ladder').innerHTML=RANK.map((r,k)=>`<li class="${k===ri?'me':''}"><span>${k+1}. ${r[1]}</span><span>${RANK[k+1]?r[0]+' to '+(RANK[k+1][0]-1):r[0]+' and up'}</span></li>`).reverse().join('');$('res').textContent=plural(t,'point');$('sub').textContent=`${plural(all.length,'answer')} across ${N} levels${S.kind==='replay'?', replayed':''}.`;
  $('levels').replaceChildren(...S.lv.map((L,i)=>{const r=S.res[i],K=CATS[L.c],li=document.createElement('li'),h=document.createElement('b'),p=document.createElement('span'),s=document.createElement('div'),w=document.createElement('small');
   h.textContent=`${i+1}. ${K.t}`;p.textContent=` +${lvPts(r)}`;s.className='strip';s.innerHTML=r.chain.map(x=>`<i class="${CLS(x)}"></i>`).join('');
-  w.textContent=(L.mode==='quick'?'Quick draw':'Climb')+(L.u>=0&&!S.easy?`, ${RULES[L.u].t[0].toLowerCase()+RULES[L.u].t.slice(1)}`:'')+'. '+(r.chain.length?r.chain.map(x=>`${upn(nm(x,K))} (${K.f(x.g)}, ${x.lab.toLowerCase()} +${x.p})`).join(', '):'No answers.');
+  w.textContent=(L.mode==='quick'?'In between':'Climb')+(L.u>=0&&!S.easy?`, ${RULES[L.u].t[0].toLowerCase()+RULES[L.u].t.slice(1)}`:'')+'. '+(r.chain.length?r.chain.map(x=>`${upn(nm(x,K))} (${K.f(x.g)}, ${x.lab.toLowerCase()} +${x.p})`).join(', '):'No answers.');
   li.append(h,p,s,w);return li}));
  $('unk').textContent=unk.length?"The game didn't know: "+unk.join(', ')+'.':'';$('cu').hidden=!unk.length;
  const tt=new Date,left=Math.ceil((new Date(tt.getFullYear(),tt.getMonth(),tt.getDate()+1)-tt)/6e4),st=store.get('streak');
- $('wait').textContent=`Next daily Foldup in ${Math.floor(left/60)} h ${left%60} min.${st&&st.day===day?` Daily streak: ${st.n}.`:''} ${stats()}`;$('again').hidden=S.kind==='free'}
+ $('wait').textContent=`Next daily Foldup in ${Math.floor(left/60)} h ${left%60} min.${st&&st.day===day?` Daily streak: ${st.n}.`:''} ${stats()}`;$('again').hidden=S.kind==='free';
+ const r=S.kind==='day'&&rival(),d=r?t-r.p:0;$('versus').hidden=!r;if(r)$('versus').textContent=(d>0?`You beat your friend's ${r.p} by ${d}!`:d<0?`${plural(-d,'point')} short of your friend's ${r.p}.`:`Dead level with your friend on ${r.p}.`)+(r.m?` They played on ${r.m}.`:'');
+ $('dareout').hidden=S.kind!=='day';$('streakline').textContent=`${st&&st.day===day?`Your streak is ${plural(st.n,'day')}. `:''}You can miss one day a week without losing a streak.`;invite()}
+let prompter;
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function invite(){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;$('install').hidden=!OWN||installed()||!prompter;$('iostip').hidden=!OWN||installed()||!ios;$('ics').hidden=!OWN;
+ const p=n=>String(n).padStart(2,'0'),q=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),d=q.getFullYear()+p(q.getMonth()+1)+p(q.getDate());
+ $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent("Play today's Foldup")+`&dates=${d}T190000/${d}T191000&recur=${encodeURIComponent('RRULE:FREQ=DAILY')}&details=${encodeURIComponent(LINK)}`}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompter=e;invite()});
+addEventListener('appinstalled',()=>{prompter=null;invite();hit('installed')});
+$('install').onclick=async()=>{const e=prompter;if(!e)return;prompter=null;try{await e.prompt()}catch{}invite()};
+// a new challenge link while the page is open, and a tab left open past midnight
+addEventListener('hashchange',()=>{takeDare();if(S.mode==='idle'||S.mode==='done')draw()});
+addEventListener('visibilitychange',()=>{const n=new Date;if(!document.hidden&&n.toDateString()!==now.toDateString()&&(S.mode==='idle'||S.mode==='done'))location.reload()});
 // ---------- playing
 const focus=()=>$('inp').focus({preventScroll:true});
 function tick(){const left=Math.max(0,(S.end-Date.now())/1000);
@@ -4860,43 +4903,66 @@ function tick(){const left=Math.max(0,(S.end-Date.now())/1000);
  if(s!==tick.s){tick.s=s;if(s<=5&&s>0)note(880,0,.07,'square',.04)}if(!left)closeLevel()}
 function run(){clearInterval(tm);tm=setInterval(tick,100);tick()}
 function brief(){clearInterval(tm);S.mode='brief';S.end=0;S.g=0;combo=0;face('ok');$('msg').textContent='';$('msg').className='';$('time').textContent=LEVEL();$('bar').firstChild.style.transform='';$('clock').style.setProperty('--p',1);document.body.classList.remove('hurry');scrollTo(0,0);draw();save();note(392,0,.12);$('ready').focus({preventScroll:true})}
-function intro(){S.mode='intro';S.end=Date.now()+5000;draw();focus();save();note(440,0,.12);run()}
+function intro(){S.mode='intro';S.end=Date.now()+(store.get('hist')?5000:8000);draw();focus();save();note(440,0,.12);run()}
 $('ready').onclick=()=>{if(S.mode==='brief')intro()};
 function startLevel(){S.mode='game';S.end=Date.now()+LEVEL()*1000;$('msg').textContent=`Go!`;draw();focus();save();const r=$('rulebox');r.className='';void r.offsetWidth;r.className='in';note(523,0,.2);act('hop');run()}
-function closeLevel(){clearInterval(tm);S.g=0;document.body.classList.remove('hurry');const p=lvPts(RES());face(p>=15?'wow':'ok');if(p>=10){act('yay');burst(18)}[0,2,4].forEach((i,j)=>note(tone(i+(p>12?3:0)),j*.1,.25));
+function closeLevel(){clearInterval(tm);if(S.kind==='day')hit(`daily-level-${S.li+1}-done`);S.g=0;document.body.classList.remove('hurry');const p=lvPts(RES());face(p>=15?'wow':'ok');if(p>=10){act('yay');burst(18)}[0,2,4].forEach((i,j)=>note(tone(i+(p>12?3:0)),j*.1,.25));
  if(S.li>=N-1)return finishDay();S.mode='gap';$('msg').textContent='';draw();save();$('gonext').focus({preventScroll:true})}
 function next(){if(S.mode!=='gap')return;S.li++;brief()}
 $('gonext').onclick=next;
 function finishDay(){clearInterval(tm);S.mode='done';const t=total();
- if(S.kind==='day'){const s=store.get('streak');if(s?.day!==day)store.set('streak',{day,n:s?.day===day-1?s.n+1:1});const H=store.get('hist')||{};if(H[day]===undefined){H[day]=t;store.set('hist',H)}}
+ if(S.kind==='day'){const s=store.get('streak');if(s?.day!==day){const k=alive(s);store.set('streak',k?{day,n:k.n+1,f:k.saved?day:k.f}:{day,n:1,f:s?.f})}const H=store.get('hist')||{};if(H[day]===undefined){H[day]=t;store.set('hist',H)}}
  save();$('copied').textContent='';$('inp').blur();draw();scrollTo(0,0);kick('rank','stamp');face('wow');setTimeout(()=>{act('yay');burst(40,1)},300)}
-function begin(kind){clearInterval(tm);S=fresh(kind,kind==='free'?practice():today());brief()}
+// ---------- how to play: tap through three small examples, no clock. Weights and points match the real game
+const LEARN=[
+ {h:'Example 1 of 2',t:'In between',ask:'Tap something heavier than an apple but lighter than a car.',row:['Apple','?','Car'],opts:[['Feather',0,'Too light. A feather weighs less than an apple.'],['Dog',1,'Yes! A dog fits between the two.'],['Elephant',0,'Too heavy. An elephant weighs more than a car.']]},
+ {h:'Example 2 of 2',t:'Climb',ask:'Now go up in steps. Tap something heavier than a cat.',row:['Cat','?'],opts:[['Mouse',0,'Too light. It must be heavier than the cat.'],['Fox',1,'Yes! A fox is only just heavier. Small steps score more.'],['Cow',0,'That counts, but it is a big leap for just 1 point. Try a smaller step.']]},
+ {h:'Example 2 of 2',t:'Climb',ask:'Your last answer is now the one to beat. Tap something heavier than a fox.',row:['Cat','Fox','?'],opts:[['Rabbit',0,'Too light. It must be heavier than the fox, your last answer.'],['Dog',1,"Yes! Keep climbing until time runs out, but don't pass the limit."]]},
+ {h:'That is all',t:'Ready to play',ask:'',row:[],opts:[]}];
+let step=0,after=null;
+function learn(then){clearInterval(tm);after=then;step=0;S.mode='learn';lesson();draw();scrollTo(0,0)}
+function lesson(){const L=LEARN[step],end=!L.opts.length;$('lhead').textContent=L.h;$('ltitle').textContent=L.t;$('lask').textContent=L.ask;$('lask').hidden=$('lrow').hidden=$('lopts').hidden=$('lsay').hidden=end;$('lend').hidden=!end;$('lsay').textContent='';$('lsay').className='';
+ const row=w=>$('lrow').innerHTML=L.row.map((x,i)=>(i?'<span>&lt;</span>':'')+(x==='?'?w?`<i class="y">${w}</i>`:'<i class="q">?</i>':`<i>${x}</i>`)).join('');row();
+ $('lopts').replaceChildren(...L.opts.map(([w,ok,why])=>{const b=document.createElement('button');b.type='button';b.className='chip brown';b.textContent=w;b.onclick=()=>{$('lsay').textContent=why;$('lsay').className=ok?'ok':'bad';if(!ok){b.disabled=true;face('bad');act('bad');return note(150,0,.2,'sawtooth',.07)}
+  row(w);for(const e of $('lopts').children)e.disabled=true;face('wow');act('yay');note(tone(4+step),0,.22);$('lnext').hidden=false;$('lnext').focus({preventScroll:true})};return b}));
+ $('lnext').hidden=!end;$('lnext').textContent=end?after?'Start level 1':'Got it':'Next';$('lskip').hidden=end;if(!end)$('lopts').firstChild.focus({preventScroll:true})}
+function learned(){hit(step===LEARN.length-1?'examples-finished':'examples-skipped');store.set('learned',true);face('ok');if(after)return begin(after);S=fresh('day',today());draw();scrollTo(0,0)}
+$('lnext').onclick=()=>{if(step<LEARN.length-1){step++;face('ok');lesson();if(step===LEARN.length-1)$('lnext').focus({preventScroll:true})}else learned()};
+$('lskip').onclick=learned;$('teach').onclick=()=>learn(null);
+// a first-time player gets the examples before their first game, daily or practice
+const play=kind=>store.get('learned')||store.get('hist')?begin(kind):learn(kind);
+function begin(kind){clearInterval(tm);S=fresh(kind,kind==='free'?practice():today());hit('start-'+(kind==='free'?'practice':kind==='day'?'daily':kind));if(kind==='day'&&store.get('streak')?.day===day-1)hit('back-next-day');brief()}
 $('f').onsubmit=e=>{e.preventDefault();const raw=$('inp').value.trim();$('inp').value='';focus();
  if(S.mode==='gap')return next();if(S.mode!=='game'||!raw)return;S.g=0;$('undo').hidden=true;
  const x=find(raw),c=last(),K=C(),q=LV().mode==='quick',as=x?.guess?`Read "${raw}" as ${nm(x)}. `:'',N1=x&&upn(nm(x));
  const fail=why=>{combo=0;if(as)return say(`${as}${why} No penalty, that was our guess.`,1);if(!S.easy)S.end-=1000;save();say(`${why} ${S.easy?'No penalty on easy.':'1 second gone.'}`,1);tick()};
- if(!x){if(!RES().unk.includes(raw))RES().unk.push(raw);save();const b=D().base&&look(raw,D().base);
+ if(!x){if(!RES().unk.includes(raw)){RES().unk.push(raw);if(!elsewhere(raw))hit('word/'+C().t+'/'+norm(raw).slice(0,30))}save();const b=D().base&&look(raw,D().base);
   return say(`${b?`${upn(b.n)} isn't ${art(K.noun)}.`:elsewhere(raw)?`We know "${raw}", but not as ${art(K.noun)}.`:`Don't know "${raw}".`} No penalty, try another.`,1)}
  if(x.a[0]===Z().a[0])return say(`${as}${N1} is the limit itself. No penalty.`,1);
  if([A(),...chain()].some(y=>y.a[0]===x.a[0]))return say(`${as}You already have ${N1}. No penalty.`,1);
  if(!fits(x,chain()))return fail(`${N1} breaks the rule.`);
- if(q&&x.g<=A().g||!q&&x.g<c.g)return fail(`${N1}: ${fmt(x.g)}. ${K.low}.`);
+ if(q&&x.g<=A().g||!q&&x.g<c.g)return fail(`${N1}: ${fmt(x.g)}. ${K.low}.${q?'':` It ${beat(K)}.`}`);
  if(x.g>=Z().g)return fail(`${N1}: ${fmt(x.g)}. That's past the limit.`);
  const[p,lab,k]=rate(x,c);RES().chain.push({n:x.n,g:x.g,a:x.a,p,lab,k,r:x.r?1:0});S.g=x.guess?raw:0;save();
  combo=!q&&k<=1?combo+1:0;face(p>=4?'wow':'ok');note(tone(chain().length+p),0,.22);if(p>=4)note(tone(chain().length+p)*1.5,.07,.2);
  $('msg').className='';$('msg').textContent=`${as}${N1}: ${fmt(x.g)}. ${lab}! +${p}`;draw(true);const big=x.r||k===0;act(p>=3?'yay':'hop');if(p>=3)burst(big?24:12);pop(lab+'!',`+${p}`+(combo>1?` x${combo}`:''),(x.r?'p':['g','g','y','r','g','g'][k])+(big?' big':''))};
 $('undo').onclick=()=>{if(!S.g||S.mode!=='game')return;RES().chain.pop();RES().unk.push(S.g);S.g=0;save();say('Taken back. No penalty.');draw();focus()};
-$('start').onclick=()=>{const sv=store.get(KEY);if(S.kind==='day'&&valid(sv)&&sv.mode!=='idle'){S={...sv,kind:'day'};if(S.mode==='done')return finishDay();if(S.mode==='gap'){draw();return $('gonext').focus({preventScroll:true})}return S.mode==='game'&&S.end>Date.now()?(draw(),focus(),run()):S.mode==='game'?closeLevel():S.mode==='intro'?intro():brief()}if(S.kind==='free')return begin('free');begin('day')};
+$('start').onclick=()=>{const sv=store.get(KEY);if(S.kind==='day'&&valid(sv)&&sv.mode!=='idle'){S={...sv,kind:'day'};if(S.mode==='done')return finishDay();if(S.mode==='gap'){draw();return $('gonext').focus({preventScroll:true})}return S.mode==='game'&&S.end>Date.now()?(draw(),focus(),run()):S.mode==='game'?closeLevel():S.mode==='intro'?intro():brief()}if(S.kind==='free')return begin('free');play('day')};
 $('home').onclick=()=>{clearInterval(tm);S=fresh('day',today());face('ok');draw();scrollTo(0,0)};
-$('again').onclick=()=>begin('replay');$('skip').onclick=$('next').onclick=()=>begin('free');
+$('again').onclick=()=>begin('replay');$('skip').onclick=$('next').onclick=()=>play('free');
 $('hard').onclick=()=>{diff={normal:'easy',easy:'hard',hard:'normal'}[diff];store.set('diff',diff);if(S.mode==='idle'){S.hard=diff==='hard';S.easy=diff==='easy'}draw()};
 $('units').onclick=()=>{lb=!lb;store.set('lb',lb);draw();if(inLevel())focus()};
 $('snd').onclick=()=>{mute=!mute;store.set('mute',mute);$('snd').textContent=mute?'Sound off':'Sound on';note(523)};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. Paste it anywhere.'}catch{$('copied').textContent=t}};
-$('share').onclick=()=>copy(`🐐 Foldup ${S.kind==='day'?'#'+day:S.kind==='replay'?'#'+day+' (replay)':'practice'}${S.hard?' (hard)':S.easy?' (easy)':''}: ${plural(total(),'point')}, ${rank(total())} (rank ${rankI(total())+1}/${RANK.length})\n`+S.res.map((r,i)=>`${['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣'][i]} ${r.chain.map(SQ).join('')||'⬜'} +${lvPts(r)}`).join('\n')+'\n'+LINK);
+// today's result carries your score, so a friend who opens it sees what to beat
+const dareLink=()=>LINK+(S.kind==='day'?`#beat-${day}-${total()}${S.hard?'-hard':S.easy?'-easy':''}`:'');
+$('share').onclick=()=>copy(`🐐 Foldup ${S.kind==='day'?'#'+day:S.kind==='replay'?'#'+day+' (replay)':'practice'}${S.hard?' (hard)':S.easy?' (easy)':''}: ${plural(total(),'point')}, ${rank(total())} (rank ${rankI(total())+1}/${RANK.length})\n`+S.res.map((r,i)=>`${['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣'][i]} ${r.chain.map(SQ).join('')||'⬜'} +${lvPts(r)}`).join('\n')+'\n'+dareLink());
+$('dareout').onclick=async()=>{const text=`I got ${plural(total(),'point')} on Foldup no. ${day}${S.hard?' (hard)':S.easy?' (easy)':''}. Can you beat me?`,url=dareLink();hit('challenge-sent');
+ if(OWN&&navigator.share)try{return await navigator.share({text,url})}catch(e){if(e.name==='AbortError')return}
+ copy(text+'\n'+url)};
 $('cu').onclick=()=>copy([...new Set(S.res.flatMap(r=>r.unk))].join('\n'));
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>scene(),120)});
-const boot=d=>{if(valid(d)&&d.kind)S=d;draw();requestAnimationFrame(()=>requestAnimationFrame(()=>$('sky').classList.remove('now')));
+const boot=d=>{if(valid(d)&&d.kind)S=d;if(S.mode==='learn')S.mode='idle';draw();requestAnimationFrame(()=>requestAnimationFrame(()=>$('sky').classList.remove('now')));hit('/',false);$('privacy').hidden=!STATS||!OWN;
  if(S.mode==='intro')intro();else if(S.mode==='brief')brief();else if(S.mode==='game'){if(S.end>Date.now())run();else closeLevel()}
  setTimeout(()=>CATS.forEach((_,i)=>cdeck(i)),400)};
 boot();
