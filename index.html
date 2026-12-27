@@ -171,7 +171,7 @@ footer{margin-top:18px;font-size:14px;max-width:470px;background:var(--card);bor
 <symbol id="i0b" viewBox="0 0 100 100"><path d="M18 84C20 40 50 14 84 12 88 46 62 74 28 78z" fill="#fffdf6"/><path d="M28 78C40 50 60 30 84 12 88 46 62 74 28 78z" fill="#d9e4ea"/><path d="M12 92C30 58 50 38 76 20" stroke="#2b0f0c" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i1a" viewBox="0 0 100 100"><path d="M34 72l-18 18 4-30zM66 72l18 18-4-30z" fill="#df321d"/><path d="M50 4c22 18 24 46 17 72H33C26 50 28 22 50 4z" fill="#fffdf6"/><path d="M50 4c22 18 24 46 17 72H50z" fill="#d3dde6"/><circle cx="50" cy="38" r="10" fill="#1d6fa5" stroke="#2b0f0c" stroke-width="4"/><path d="M40 78h20l-10 20z" fill="#ffc72e"/></symbol>
 <symbol id="i1b" viewBox="0 0 100 100"><path d="M6 66V52l18-4 14-18h30l14 18 12 4v14z" fill="#f25c2b"/><path d="M40 34h11v14H30zM56 34h10l10 14H56z" fill="#d6f2fa"/><g fill="#2b0f0c"><circle cx="27" cy="68" r="12"/><circle cx="74" cy="68" r="12"/></g><g fill="#fff6df"><circle cx="27" cy="68" r="5"/><circle cx="74" cy="68" r="5"/></g></symbol>
-<symbol id="i2a" viewBox="0 0 100 100"><circle cx="54" cy="52" r="42" fill="#b97a06"/><circle cx="48" cy="50" r="42" fill="#ffd23f"/><circle cx="48" cy="50" r="32" fill="none" stroke="#b97a06" stroke-width="5"/><path d="M48 28v44M60 38c-6-9-24-7-24 3 0 12 25 6 25 18 0 11-21 12-27 2" stroke="#7a4e00" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i2a" viewBox="0 0 100 100"><circle cx="54" cy="52" r="42" fill="#b97a06"/><circle cx="48" cy="50" r="42" fill="#ffd23f"/><circle cx="48" cy="50" r="32" fill="none" stroke="#b97a06" stroke-width="5"/><path d="M61 37c-3-10-21-10-21 4 0 10 5 14 0 28h23M34 52h20" stroke="#7a4e00" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i2b" viewBox="0 0 100 100"><path d="M16 34h68l6 60H10z" fill="#df321d"/><path d="M60 34h24l6 60H62z" fill="#a91f10"/><path d="M34 44V26c0-22 32-22 32 0v18" stroke="#2b0f0c" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i3a" viewBox="0 0 100 100"><path d="M44 60h14v38H44z" fill="#7a4a24"/><circle cx="50" cy="38" r="32" fill="#2f9e57"/><circle cx="28" cy="52" r="20" fill="#2f9e57"/><circle cx="74" cy="52" r="20" fill="#1f7a41"/><circle cx="42" cy="30" r="12" fill="#5cc47f"/></symbol>
 <symbol id="i3b" viewBox="0 0 100 100"><path d="M8 72L72 8l20 20-64 64z" fill="#ffd23f"/><path d="M18 62l9 9M30 50l14 14M42 38l9 9M54 26l14 14" stroke="#2b0f0c" stroke-width="5"/></symbol>
@@ -742,7 +742,7 @@ const SPEED=`
 690000: parker solar probe/solar probe, solar flare, solar wind, sun/the sun, milky way/galaxy
 100000000: electricity/lightning/lightning bolt
 1080000000: light/speed of light/radio wave/laser/wifi/the flash/flash`;
-// typical price in US dollars
+// typical price in US dollars; the game shows pounds (see fPrice)
 const PRICE=`
 0.01: penny/cent, grain of rice, staple, match/matchstick, paperclip/paper clip, sheet of paper/paper/piece of paper
 0.05: nickel, rubber band/elastic band, plastic bag/carrier bag, toothpick, cotton bud/q tip, screw/nail, tea bag/teabag, straw, sugar cube/sugar packet
@@ -4630,10 +4630,12 @@ function edits(a,b){let p2=[],p=Array.from({length:b.length+1},(_,i)=>i);
  for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++){const s=a[i-1]===b[j-1]?0:1;c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+s);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],p2[j-2]+1)}p2=p;p=c}
  return p[b.length]}
 const sound=s=>{s=s.replace(/ /g,'').replace(/^(kn|gn|pn)/,'n').replace(/^wr/,'r').replace(/ph/g,'f').replace(/wh/g,'w').replace(/tch/g,'ch').replace(/sch/g,'sk').replace(/dg/g,'j').replace(/igh/g,'i').replace(/gh$/,'f').replace(/mb$/,'m').replace(/sc(?=[eiy])/g,'s').replace(/c(?=[eiy])/g,'s').replace(/ch/g,'C').replace(/[cq]/g,'k').replace(/g(?=[eiy])/g,'j').replace(/x/g,'ks').replace(/z/g,'s');
- return (/^[aeiouy]/.test(s)?'a':'')+s.replace(/[aeiouyhw]/g,'').replace(/(.)\1+/g,'$1')};
+ return (/^[aeiouy]/.test(s)?'a':s[0]==='w'?'w':'')+s.replace(/[aeiouyhw]/g,'').replace(/(.)\1+/g,'$1')};
 const vowels=s=>s.replace(/[^aeiou]/g,'');
 
-function guess(p){const n=p.length;if(n<4)return;const dk=D();dk.keys=dk.keys||[...dk.it.keys()].filter(k=>k.length>2).map(k=>[k,sound(k)]);
+// places and creatures that aren't answers but look like one: say "don't know", never swap in the lookalike
+const NOTREAL=new Set('wakanda,narnia,latveria,latvaria,genovia,sokovia,elbonia,zamunda,panem,gondor,mordor,westeros,arendelle,atlantis,tasmania,prussia,persia,catalonia,bavaria,transylvania,yugoslavia,czechoslovakia,rhodesia,abyssinia,gotham,gotham city,smallville,hogsmeade'.split(','));
+function guess(p){const n=p.length;if(n<4||NOTREAL.has(p))return;const dk=D();dk.keys=dk.keys||[...dk.it.keys()].filter(k=>k.length>2).map(k=>[k,sound(k)]);
  const sp=sound(p);let best,bs=9;
  for(const[k,sk]of dk.keys){if(Math.abs(k.length-n)>3)continue;const same=sk===sp,first=k[0]===p[0];if(!same&&!first&&n<6)continue;
   const d=edits(p,k);
@@ -4644,11 +4646,14 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('smidge-'+k))}cat
 let lb=store.get('lb')||false,diff=store.get('diff')||(store.get('hard')?'hard':'normal');
 const r3=x=>x>=100?Math.round(x).toLocaleString('en'):String(+x.toPrecision(2));
 const fWeight=g=>g>2e11?'absurdly heavy':lb?(g<454?r3(g/28.35)+' oz':r3(g/453.6)+' lb'):g<1000?r3(g)+' g':g<1e6?r3(g/1000)+' kg':r3(g/1e6)+' tonnes';
-const cap=s=>s[0].toUpperCase()+s.slice(1),art=s=>(/^[aeiou]/.test(s)?'an ':'a ')+s;
+const cap=s=>s[0].toUpperCase()+s.slice(1),art=s=>(/^(hour|heir|honest|x.?ray|mri|f1)|^[aeiou](?!ni(?!n|m)|se|k|fo|ro\b)/i.test(s)?'an ':'a ')+s;
+// limits that never take "a": plurals, uncountable things and names. A few take "the"
+const BARE=new Set('air conditioning,big ben,burj khalifa,butter,cheese,chatgpt,concorde,crisps,curry,dynamite,email,facebook,fish and chips,flu,football,google,headphones,honey,instagram,jeans,lightning,marriage,matches,milk,mount everest,penicillin,popcorn,porridge,sliced bread,snickers,sushi,trainers,wifi,wikipedia,wine,world war 2,youtube'.split(',')),THE=new Set('eiffel tower,internet,olympics,statue of liberty,world wide web'.split(','));
 const num=x=>x>=1e6?r3(x/1e6)+' million':r3(x);
 const fSize=g=>g>=1e15?'astronomically big':lb?(g<305?r3(g/25.4)+' in':g<1.6e6?r3(g/304.8)+' ft':num(g/1609344)+' miles'):g<10?r3(g)+' mm':g<1000?r3(g/10)+' cm':g<1e6?r3(g/1000)+' m':num(g/1e6)+' km';
 const fSpeed=g=>g<.01?'almost still':num(lb?g/1.609:g)+(lb?' mph':' km/h');
-const fPrice=g=>g<1000?'$'+(g<10&&g%1?g.toFixed(2):r3(g)):g<1e6?'$'+r3(g):g<1e9?'$'+r3(g/1e6)+' million':'$'+r3(g/1e9)+' billion';
+// 78p to the dollar (December 2026), to two figures because the prices are only typical ones
+const fPrice=d=>{const g=+(d*.78).toPrecision(2);return g<.995?Math.max(1,Math.round(g*100))+'p':'£'+(g<10&&g%1?g.toFixed(2):g<1e6?r3(g):g<1e9?r3(g/1e6)+' million':r3(g/1e9)+' billion')};
 const fCal=g=>g<1?'about 0 calories':r3(g)+(g===1?' calorie':' calories');
 const fTime=g=>{const[v,n]=g<.01?[g*1000,'millisecond']:g<60?[g,'second']:g<3600?[g/60,'minute']:g<86400?[g/3600,'hour']:g<31557600?[g/86400,'day']:[g/31557600,'year'];
  return v>=1e9?r3(v/1e9)+' billion years':num(v)+' '+n+(v===1?'':'s')};
@@ -4767,10 +4772,11 @@ let S=fresh('day',today()),tm,combo=0;
 {const sv=store.get(KEY);if(valid(sv))S={...sv,kind:'day',mode:sv.mode==='done'?'idle':sv.mode}}
 const save=()=>{if(S.kind==='day')store.set(KEY,{v:2,lv:S.lv,li:S.li,mode:S.mode,res:S.res,end:S.end,hard:S.hard,easy:S.easy})};
 const CAPS={iphone:'iPhone',ipad:'iPad',ipod:'iPod',ebay:'eBay',youtube:'YouTube',tiktok:'TikTok',whatsapp:'WhatsApp',chatgpt:'ChatGPT',playstation:'PlayStation',mcdonalds:"McDonald's",ikea:'IKEA',lego:'LEGO',kfc:'KFC',bbc:'BBC',mtv:'MTV',cnn:'CNN',nasa:'NASA',abba:'ABBA',bts:'BTS',dvd:'DVD',usb:'USB',nhs:'NHS',bmw:'BMW',usa:'USA',uk:'UK',uae:'UAE',nba:'NBA',nfl:'NFL',ufc:'UFC',wwe:'WWE',itv:'ITV',fifa:'FIFA',iss:'ISS',cd:'CD',ibm:'IBM',hbo:'HBO',ww1:'WW1',ww2:'WW2',ps5:'PS5',ps4:'PS4',xbox:'Xbox',f1:'F1',jfk:'JFK',mlk:'MLK',fdr:'FDR',hp:'HP',vw:'VW',atm:'ATM',www:'WWW',gta:'GTA','gta 5':'GTA 5','gta v':'GTA V','gta 3':'GTA 3',et:'E.T.',ymca:'YMCA',mcg:'MCG',k2:'K2','x ray':'X-ray','x men':'X-Men','9 11':'9/11','7 7':'7/7',pubg:'PUBG',wifi:'Wi-Fi',mrbeast:'MrBeast',dr:'Dr','dr who':'Doctor Who'};
+for(const n of 'Big Ben,Burj Khalifa,Big Mac,Concorde,Facebook,Google,Instagram,Wikipedia,Mount Everest,Eiffel Tower,Olympics,Statue of Liberty,World Wide Web,World War 2,Snickers,Mars bar,Lamborghini,Bugatti,Tesla,Labrador,Oreo,Whopper,Walkman,Formula 1 car,Jaffa cake,TV episode,Greenland shark'.split(','))CAPS[n.toLowerCase()]=n;
 const upn=t=>/^i[A-Z]|^eBay|^MrB/.test(t)?t:cap(t);
 const LV=()=>S.lv[S.li],C=()=>CATS[LV().c],D=()=>cdeck(LV().c),R=()=>S.easy?NONE:RULES[LV().u]||NONE,RES=()=>S.res[S.li],chain=()=>RES().chain;
 const A=()=>D().it.get(LV().a),Z=()=>D().it.get(LV().z),last=()=>chain().at(-1)||A(),fmt=g=>C().f(g);
-const nm=(x,K=C())=>CAPS[x.n]||(K.plain?(x.n.replace(/(^| )([a-z])/g,(_,a,b)=>a+b.toUpperCase()).replace(/ (Of|The|And|In|To|A|On|For|At|De|Du|La|Le|Des|Von|Van|Da|Y)(?= )/g,w=>w.toLowerCase())):x.n),the=x=>C().plain?nm(x):art(x.n);
+const nm=(x,K=C())=>CAPS[x.n]||(K.plain?(x.n.replace(/(^| )([a-z])/g,(_,a,b)=>a+b.toUpperCase()).replace(/ (Of|The|And|In|To|A|On|For|At|De|Du|La|Le|Des|Von|Van|Da|Y)(?= )/g,w=>w.toLowerCase())):x.n),the=x=>C().plain||BARE.has(x.n)?nm(x):THE.has(x.n)?'the '+nm(x):art(nm(x));
 const fits=(x,ch)=>R().ok(letters(x.n),letters((ch.at(-1)||A()).n),ch.map(c=>letters(c.n)));
 const skipped=(a,b,ch,k)=>{const seen=new Set,mid=D().list.filter(x=>x.g>a.g&&x.g<b.g&&fits(x,ch)&&!odd.test(x.n)&&!seen.has(x.g)&&seen.add(x.g));k=Math.min(k,mid.length);return Array.from({length:k},(_,i)=>mid[Math.floor((i+.5)*mid.length/k)])};
 const total=()=>S.res.reduce((t,r)=>t+r.chain.reduce((s,x)=>s+x.p,0),0),lvPts=r=>r.chain.reduce((s,x)=>s+x.p,0);
